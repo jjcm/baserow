@@ -1,24 +1,50 @@
 import Markdown from 'markdown-it'
 import taskLists from 'markdown-it-task-lists'
-import { MarkdownManager } from '@tiptap/markdown'
 
-import { parseMention } from '@baserow/modules/core/editor/mention'
-import {
-  configureMarkdownSerializerCompatibility,
-  prepareMarkdownDocumentForSerialization,
-} from '@baserow/modules/core/editor/markdownCompatibility'
-import {
-  createMarkedInstance,
-  createRichTextContentExtensions,
-  MARKDOWN_OPTIONS,
-} from '@baserow/modules/core/editor/richTextExtensions'
+import { parseMention } from '@baserow/modules/core/editor/mentionParser'
 
-const previewMarkdownManager = new MarkdownManager({
-  extensions: createRichTextContentExtensions({ enableImages: true }),
-  marked: createMarkedInstance(),
-  markedOptions: MARKDOWN_OPTIONS,
-})
-configureMarkdownSerializerCompatibility(previewMarkdownManager)
+// The empty-paragraph normalization below needs the TipTap markdown manager,
+// which transitively pulls in the whole TipTap/ProseMirror editor stack. This
+// module is imported by grid and card cell previews that are on the entry
+// bundle of every page, so the manager is loaded lazily in the background the
+// first time a value actually needs it instead of being bundled at boot.
+let previewMarkdownManager = null
+let previewMarkdownManagerPromise = null
+let prepareMarkdownDocumentForSerialization = null
+
+export const loadPreviewMarkdownManager = () => {
+  if (previewMarkdownManagerPromise === null) {
+    previewMarkdownManagerPromise = Promise.all([
+      import('@tiptap/markdown'),
+      import('@baserow/modules/core/editor/markdownCompatibility'),
+      import('@baserow/modules/core/editor/richTextExtensions'),
+    ]).then(
+      ([
+        { MarkdownManager },
+        markdownCompatibility,
+        {
+          createMarkedInstance,
+          createRichTextContentExtensions,
+          MARKDOWN_OPTIONS,
+        },
+      ]) => {
+        const { configureMarkdownSerializerCompatibility } =
+          markdownCompatibility
+        prepareMarkdownDocumentForSerialization =
+          markdownCompatibility.prepareMarkdownDocumentForSerialization
+        const manager = new MarkdownManager({
+          extensions: createRichTextContentExtensions({ enableImages: true }),
+          marked: createMarkedInstance(),
+          markedOptions: MARKDOWN_OPTIONS,
+        })
+        configureMarkdownSerializerCompatibility(manager)
+        previewMarkdownManager = manager
+        return manager
+      }
+    )
+  }
+  return previewMarkdownManagerPromise
+}
 
 const makeEmptyParagraphsVisible = (node) => {
   if (node.type === 'paragraph' && !node.content?.length) {
@@ -40,6 +66,14 @@ const EMPTY_PARAGRAPH_HINT_REGEXP = /&nbsp;|\u00a0|\n[ \t\r]*\n[ \t\r]*\n/
 const prepareMarkdownForPreview = (value) => {
   // Parsing every value is too costly for grid cell previews, so gate it.
   if (!EMPTY_PARAGRAPH_HINT_REGEXP.test(value)) {
+    return value
+  }
+  if (previewMarkdownManager === null) {
+    // The TipTap-based manager has not been loaded yet. Kick off the load in
+    // the background and render the raw value in the meantime; the
+    // normalization only makes empty paragraphs visible, so the un-normalized
+    // value is a faithful preview until the manager arrives.
+    loadPreviewMarkdownManager()
     return value
   }
   const document = previewMarkdownManager.parse(value)
@@ -115,4 +149,11 @@ export const parseMarkdown = (
   md.use(parseMention(workspaceUsers || [], loggedUserId))
 
   return md.render(prepareMarkdownForPreview(value || ''))
+}
+
+// Pre-warm the manager in the browser so the window in which previews render
+// without the empty-paragraph normalization is as small as possible, without
+// putting the editor stack back on the render-blocking boot path.
+if (import.meta.client) {
+  loadPreviewMarkdownManager()
 }

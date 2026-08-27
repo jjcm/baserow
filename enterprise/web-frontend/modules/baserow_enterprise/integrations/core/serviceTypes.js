@@ -1,3 +1,4 @@
+import { defineAsyncComponent } from 'vue'
 import {
   DataSourceServiceTypeMixin,
   getFilesGroup,
@@ -5,13 +6,13 @@ import {
   WorkflowActionServiceTypeMixin,
 } from '@baserow/modules/core/serviceTypes'
 import EnterpriseFeaturesObject from '@baserow_enterprise/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import {
   CodeRunnerPaidFeature,
   XLSFileReaderPaidFeature,
 } from '@baserow_enterprise/paidFeatures'
-import CoreCodeServiceForm from '@baserow_enterprise/integrations/core/components/services/CoreCodeServiceForm.vue'
-import CoreXLSFileReaderServiceForm from '@baserow_enterprise/integrations/core/components/services/CoreXLSFileReaderServiceForm.vue'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
+const CoreCodeServiceForm = defineAsyncComponent(() => import('@baserow_enterprise/integrations/core/components/services/CoreCodeServiceForm.vue'))
+const CoreXLSFileReaderServiceForm = defineAsyncComponent(() => import('@baserow_enterprise/integrations/core/components/services/CoreXLSFileReaderServiceForm.vue'))
 
 export const CORE_CODE_SERVICE_DEFAULT_CODE = `function main(context) {
   return {

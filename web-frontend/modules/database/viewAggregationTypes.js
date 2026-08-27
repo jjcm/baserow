@@ -1,7 +1,14 @@
+import { defineAsyncComponent } from 'vue'
 import { Registerable } from '@baserow/modules/core/registry'
-import GenericViewAggregation from '@baserow/modules/database/components/aggregation/GenericViewAggregation'
-import DistributionAggregation from '@baserow/modules/database/components/aggregation/DistributionAggregation'
 import { FormulaFieldType } from '@baserow/modules/database/fieldTypes'
+const GenericViewAggregation = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/aggregation/GenericViewAggregation')
+)
+const DistributionAggregation = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/aggregation/DistributionAggregation')
+)
 
 export class ViewAggregationType extends Registerable {
   /**

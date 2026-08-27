@@ -56,12 +56,16 @@
 </template>
 
 <script>
-import RichTextEditor from '@baserow/modules/core/components/editor/RichTextEditor.vue'
+import { defineAsyncComponent } from 'vue'
 import gridField from '@baserow/modules/database/mixins/gridField'
 import gridFieldInput from '@baserow/modules/database/mixins/gridFieldInput'
 import FieldRichTextModal from '@baserow/modules/database/components/view/FieldRichTextModal'
 import { parseMarkdown } from '@baserow/modules/core/editor/markdown'
 import { getRichTextClipboardContent } from '@baserow/modules/database/utils/clipboard'
+// Loaded lazily so the TipTap editor stack stays out of the entry bundle.
+const RichTextEditor = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/editor/RichTextEditor.vue')
+)
 
 export default {
   components: { RichTextEditor, FieldRichTextModal },

@@ -1,17 +1,7 @@
+import { defineAsyncComponent } from 'vue'
 import moment from '@baserow/modules/core/moment'
 import _ from 'lodash'
 import { Registerable } from '@baserow/modules/core/registry'
-import ViewFilterTypeText from '@baserow/modules/database/components/view/ViewFilterTypeText'
-import ViewFilterTypeNumber from '@baserow/modules/database/components/view/ViewFilterTypeNumber'
-import ViewFilterTypeDuration from '@baserow/modules/database/components/view/ViewFilterTypeDuration'
-import ViewFilterTypeRating from '@baserow/modules/database/components/view/ViewFilterTypeRating'
-import ViewFilterTypeSelectOptions from '@baserow/modules/database/components/view/ViewFilterTypeSelectOptions'
-import ViewFilterTypeBoolean from '@baserow/modules/database/components/view/ViewFilterTypeBoolean'
-import ViewFilterTypeDateUpgradeToMultiStep from '@baserow/modules/database/components/view/ViewFilterTypeDateUpgradeToMultiStep'
-import ViewFilterTypeNumberWithTimeZone from '@baserow/modules/database/components/view/ViewFilterTypeNumberWithTimeZone'
-import ViewFilterTypeMultiStepDate from '@baserow/modules/database/components/view/ViewFilterTypeMultiStepDate'
-import ViewFilterTypeLinkRow from '@baserow/modules/database/components/view/ViewFilterTypeLinkRow'
-import ViewFilterTypeMultipleSelectOptions from '@baserow/modules/database/components/view/ViewFilterTypeMultipleSelectOptions'
 import { trueValues } from '@baserow/modules/core/utils/constants'
 import {
   splitTimezoneAndFilterValue,
@@ -23,12 +13,23 @@ import {
   DateFilterOperators,
 } from '@baserow/modules/database/utils/date'
 import { isInteger } from '@baserow/modules/core/utils/string'
-import ViewFilterTypeFileTypeDropdown from '@baserow/modules/database/components/view/ViewFilterTypeFileTypeDropdown'
-import ViewFilterTypeCollaborators from '@baserow/modules/database/components/view/ViewFilterTypeCollaborators'
 import {
   FormulaFieldType,
   NumberFieldType,
 } from '@baserow/modules/database/fieldTypes'
+const ViewFilterTypeText = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeText'))
+const ViewFilterTypeNumber = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeNumber'))
+const ViewFilterTypeDuration = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeDuration'))
+const ViewFilterTypeRating = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeRating'))
+const ViewFilterTypeSelectOptions = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeSelectOptions'))
+const ViewFilterTypeBoolean = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeBoolean'))
+const ViewFilterTypeDateUpgradeToMultiStep = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeDateUpgradeToMultiStep'))
+const ViewFilterTypeNumberWithTimeZone = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeNumberWithTimeZone'))
+const ViewFilterTypeMultiStepDate = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeMultiStepDate'))
+const ViewFilterTypeLinkRow = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeLinkRow'))
+const ViewFilterTypeMultipleSelectOptions = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeMultipleSelectOptions'))
+const ViewFilterTypeFileTypeDropdown = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeFileTypeDropdown'))
+const ViewFilterTypeCollaborators = defineAsyncComponent(() => import('@baserow/modules/database/components/view/ViewFilterTypeCollaborators'))
 
 export class ViewFilterType extends Registerable {
   /**

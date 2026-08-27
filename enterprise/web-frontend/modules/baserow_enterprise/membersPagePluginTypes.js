@@ -1,11 +1,12 @@
+import { defineAsyncComponent } from 'vue'
 import { MembersPagePluginType } from '@baserow/modules/database/membersPagePluginTypes'
-import MembersRoleField from '@baserow_enterprise/components/MembersRoleField'
 import CrudTableColumn from '@baserow/modules/core/crudTable/crudTableColumn'
-import InvitesRoleField from '@baserow_enterprise/components/InvitesRoleField'
 import EnterpriseFeatures from '@baserow_enterprise/features'
-import UserTeamsField from '@baserow_enterprise/components/crudTable/fields/UserTeamsField'
-import HighestPaidRoleField from '@baserow_enterprise/components/crudTable/fields/HighestPaidRoleField'
-import AdminHighestPaidRoleField from '@baserow/modules/core/components/admin/users/fields/HighestPaidRoleField'
+const MembersRoleField = defineAsyncComponent(() => import('@baserow_enterprise/components/MembersRoleField'))
+const InvitesRoleField = defineAsyncComponent(() => import('@baserow_enterprise/components/InvitesRoleField'))
+const UserTeamsField = defineAsyncComponent(() => import('@baserow_enterprise/components/crudTable/fields/UserTeamsField'))
+const HighestPaidRoleField = defineAsyncComponent(() => import('@baserow_enterprise/components/crudTable/fields/HighestPaidRoleField'))
+const AdminHighestPaidRoleField = defineAsyncComponent(() => import('@baserow/modules/core/components/admin/users/fields/HighestPaidRoleField'))
 
 export class EnterpriseMembersPagePluginType extends MembersPagePluginType {
   static getType() {

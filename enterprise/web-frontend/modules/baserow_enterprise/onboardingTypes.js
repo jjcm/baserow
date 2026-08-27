@@ -1,12 +1,16 @@
-import { nextTick } from 'vue'
+// Loaded lazily so optional surfaces stay out of the entry bundle.
+import { defineAsyncComponent, nextTick } from 'vue'
 import { OnboardingType } from '@baserow/modules/core/onboardingTypes'
 import { DatabaseOnboardingType } from '@baserow/modules/database/onboardingTypes'
-import DatabaseAppLayoutPreview from '@baserow/modules/database/components/onboarding/DatabaseAppLayoutPreview'
 import { pageFinished } from '@baserow/modules/core/utils/routing.js'
 import { waitFor } from '@baserow/modules/core/utils/queue.js'
-import AIPromptStep from '@baserow_enterprise/components/onboarding/AIPromptStep'
-import AssistantOnboardingMessage from '@baserow_enterprise/components/assistant/AssistantOnboardingMessage.vue'
 import { AIDatabaseOnboardingStepType } from '@baserow_enterprise/databaseOnboardingStepTypes'
+const DatabaseAppLayoutPreview = defineAsyncComponent(() => import('@baserow/modules/database/components/onboarding/DatabaseAppLayoutPreview'))
+const AIPromptStep = defineAsyncComponent(() => import('@baserow_enterprise/components/onboarding/AIPromptStep'))
+const AssistantOnboardingMessage = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/assistant/AssistantOnboardingMessage.vue')
+)
 
 export class AIPromptOnboardingType extends OnboardingType {
   static getType() {

@@ -5,8 +5,13 @@ import SidebarComponentAutomation from '@baserow/modules/automation/components/s
 import { populateAutomationWorkflow } from '@baserow/modules/automation/store/automationWorkflow'
 import { pageFinished } from '@baserow/modules/core/utils/routing'
 import { nextTick } from '#imports'
-import WorkflowTemplate from '@baserow/modules/automation/components/workflow/WorkflowTemplate.vue'
+import { defineAsyncComponent } from 'vue'
 import WorkflowTemplateSideBar from '@baserow/modules/automation/components/workflow/WorkflowTemplateSideBar.vue'
+// Loaded lazily so the flow-canvas library stays out of the entry bundle.
+const WorkflowTemplate = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/automation/components/workflow/WorkflowTemplate.vue')
+)
 
 export class AutomationApplicationType extends ApplicationType {
   static getType() {

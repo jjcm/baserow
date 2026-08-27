@@ -31,8 +31,12 @@
 </template>
 
 <script>
-import RichTextEditor from '@baserow/modules/core/components/editor/RichTextEditor.vue'
+import { defineAsyncComponent } from 'vue'
 import notificationContent from '@baserow/modules/core/mixins/notificationContent'
+// Loaded lazily so the TipTap editor stack stays out of the entry bundle.
+const RichTextEditor = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/editor/RichTextEditor.vue')
+)
 
 export default {
   name: 'RowCommentNotification',

@@ -68,6 +68,9 @@ import { clone } from '@baserow/modules/core/utils/object'
 import suggestion from '@baserow/modules/core/editor/suggestion'
 
 export default {
+  // Explicit name so the component stays findable (tests, devtools) now that
+  // consumers load it through defineAsyncComponent.
+  name: 'RichTextEditor',
   components: {
     EditorContent,
     RichTextEditorBubbleMenu,

@@ -1,15 +1,30 @@
+import { defineAsyncComponent } from 'vue'
 import { OnboardingType } from '@baserow/modules/core/onboardingTypes'
-
-import DatabaseStep from '@baserow/modules/database/components/onboarding/DatabaseStep'
-import DatabaseScratchTrackStep from '@baserow/modules/database/components/onboarding/DatabaseScratchTrackStep'
-import DatabaseImportStep from '@baserow/modules/database/components/onboarding/DatabaseImportStep'
-import DatabaseAppLayoutPreview from '@baserow/modules/database/components/onboarding/DatabaseAppLayoutPreview'
 import { DatabaseApplicationType } from '@baserow/modules/database/applicationTypes'
 import ApplicationService from '@baserow/modules/core/services/application'
 import TableService from '@baserow/modules/database/services/table'
 import FieldService from '@baserow/modules/database/services/field'
 import RowService from '@baserow/modules/database/services/row'
-import DatabaseScratchTrackFieldsStep from '@baserow/modules/database/components/onboarding/DatabaseScratchTrackFieldsStep'
+
+const DatabaseStep = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/onboarding/DatabaseStep')
+)
+const DatabaseScratchTrackStep = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/onboarding/DatabaseScratchTrackStep')
+)
+const DatabaseImportStep = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/onboarding/DatabaseImportStep')
+)
+const DatabaseAppLayoutPreview = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/onboarding/DatabaseAppLayoutPreview')
+)
+const DatabaseScratchTrackFieldsStep = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/onboarding/DatabaseScratchTrackFieldsStep')
+)
 
 const databaseTypeCondition = (data, type) => {
   const dependingType = DatabaseOnboardingType.getType()

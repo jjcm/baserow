@@ -124,11 +124,15 @@ import { useVuelidate } from '@vuelidate/core'
 import { required } from '@vuelidate/validators'
 import form from '@baserow/modules/core/mixins/form'
 import fieldSubForm from '@baserow/modules/database/mixins/fieldSubForm'
-import FormulaInputField from '@baserow/modules/core/components/formula/FormulaInputField'
+import { defineAsyncComponent } from 'vue'
 import SelectAIModelForm from '@baserow/modules/core/components/ai/SelectAIModelForm'
 import { TextAIFieldOutputType } from '@baserow_premium/aiFieldOutputTypes'
 import { buildFormulaFunctionNodes } from '@baserow/modules/core/formula'
 import { getDataNodesFromDataProvider } from '@baserow/modules/core/utils/dataProviders'
+// Loaded lazily so the TipTap-based formula editor stays out of the entry bundle.
+const FormulaInputField = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/formula/FormulaInputField')
+)
 
 export default {
   name: 'FieldAISubForm',

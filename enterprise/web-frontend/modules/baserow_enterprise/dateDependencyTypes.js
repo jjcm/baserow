@@ -1,8 +1,16 @@
+import { defineAsyncComponent } from 'vue'
+// Loaded lazily so optional surfaces stay out of the entry bundle.
 import _ from 'lodash'
 import { Registerable } from '@baserow/modules/core/registry'
-import DateDependencyMenuItem from '@baserow_enterprise/components/dateDependency/DateDependencyMenuItem'
 import TimelineFieldRuleType from '@baserow_premium/timelineFieldRuleType'
-import DateDependencyConnection from '@baserow_enterprise/components/dateDependency/DateDependencyConnection'
+const DateDependencyMenuItem = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/dateDependency/DateDependencyMenuItem')
+)
+const DateDependencyConnection = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/dateDependency/DateDependencyConnection')
+)
 
 // Date dependency on timeline views
 // seconds for a full day

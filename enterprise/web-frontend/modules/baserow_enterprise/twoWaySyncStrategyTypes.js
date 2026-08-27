@@ -1,7 +1,8 @@
+import { defineAsyncComponent } from 'vue'
 import { TwoWaySyncStrategyType } from '@baserow/modules/database/twoWaySyncStrategyTypes'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal.vue'
 import { DataSyncPaidFeature } from '@baserow_enterprise/paidFeatures'
 import EnterpriseFeatures from '@baserow_enterprise/features'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal.vue'))
 
 export class RealtimePushTwoWaySyncStrategyType extends TwoWaySyncStrategyType {
   static getType() {

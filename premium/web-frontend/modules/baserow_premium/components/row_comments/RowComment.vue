@@ -82,9 +82,13 @@ import { mapGetters } from 'vuex'
 import { notifyIf } from '@baserow/modules/core/utils/error'
 import { clone } from '@baserow/modules/core/utils/object'
 import RowCommentContext from '@baserow_premium/components/row_comments/RowCommentContext'
-import RichTextEditor from '@baserow/modules/core/components/editor/RichTextEditor.vue'
+import { defineAsyncComponent } from 'vue'
 
 import moment from '@baserow/modules/core/moment'
+// Loaded lazily so the TipTap editor stack stays out of the entry bundle.
+const RichTextEditor = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/editor/RichTextEditor.vue')
+)
 
 export default {
   name: 'RowComment',

@@ -24,7 +24,13 @@ describe('FieldRichTextModal', () => {
 
     wrapper.vm.toggle()
     await flushPromises()
-    await new Promise((resolve) => setTimeout(resolve))
+    // The editor is an async component, so wait until its chunk has loaded
+    // and the floating menu has been teleported.
+    await vi.waitFor(() => {
+      expect(
+        document.querySelector('.rich-text-editor__floating-menu')
+      ).not.toBeNull()
+    })
 
     const modal = wrapper.vm.getTeleportedElement()
     const floatingMenu = document.querySelector(

@@ -1,21 +1,42 @@
+import { defineAsyncComponent } from 'vue'
+// Loaded lazily so optional surfaces stay out of the entry bundle.
 import { BaserowPlugin } from '@baserow/modules/core/plugins'
 import ChatwootSupportSidebarWorkspace from '@baserow_enterprise/components/ChatwootSupportSidebarWorkspace'
 import AuditLogSidebarWorkspace from '@baserow_enterprise/components/AuditLogSidebarWorkspace'
-import MemberRolesApplicationContextItem from '@baserow_enterprise/components/member-roles/MemberRolesApplicationContextItem'
-import MemberRolesTableContextItem from '@baserow_enterprise/components/member-roles/MemberRolesTableContextItem'
-import MemberRolesViewContextItem from '@baserow_enterprise/components/member-roles/MemberRolesViewContextItem'
 import EnterpriseFeatures from '@baserow_enterprise/features'
 import SnapshotModalWarning from '@baserow_enterprise/components/SnapshotModalWarning'
 import EnterpriseSettings from '@baserow_enterprise/components/EnterpriseSettings'
 import EnterpriseSettingsOverrideDashboardHelp from '@baserow_enterprise/components/EnterpriseSettingsOverrideDashboardHelp'
 import EnterpriseLogo from '@baserow_enterprise/components/EnterpriseLogo'
 import { DatabaseApplicationType } from '@baserow/modules/database/applicationTypes'
-import AssistantSidebarItem from '@baserow_enterprise/components/assistant/AssistantSidebarItem'
-import AssistantPanel from '@baserow_enterprise/components/assistant/AssistantPanel'
-import DateDependencyMenuItem from '@baserow_enterprise/components/dateDependency/DateDependencyMenuItem'
-import DateDependencyFieldTypeIcon from '@baserow_enterprise/components/dateDependency/DateDependencyFieldTypeIcon'
 import ExportWorkspaceModalWarning from '@baserow_enterprise/components/ExportWorkspaceModalWarning'
 import { RestrictedViewOwnershipType } from '@baserow_enterprise/viewOwnershipTypes'
+const MemberRolesApplicationContextItem = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/member-roles/MemberRolesApplicationContextItem')
+)
+const MemberRolesTableContextItem = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/member-roles/MemberRolesTableContextItem')
+)
+const MemberRolesViewContextItem = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/member-roles/MemberRolesViewContextItem')
+)
+const AssistantSidebarItem = defineAsyncComponent(
+  () => import('@baserow_enterprise/components/assistant/AssistantSidebarItem')
+)
+const AssistantPanel = defineAsyncComponent(
+  () => import('@baserow_enterprise/components/assistant/AssistantPanel')
+)
+const DateDependencyMenuItem = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/dateDependency/DateDependencyMenuItem')
+)
+const DateDependencyFieldTypeIcon = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/dateDependency/DateDependencyFieldTypeIcon')
+)
 
 export class EnterprisePlugin extends BaserowPlugin {
   static getType() {

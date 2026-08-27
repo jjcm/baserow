@@ -1,8 +1,9 @@
+import { defineAsyncComponent } from 'vue'
 import { ViewOwnershipType } from '@baserow/modules/database/viewOwnershipTypes'
 import PremiumFeatures from '@baserow_premium/features'
-import ViewOwnershipMenuLink from '@baserow_premium/components/views/ViewOwnershipMenuLink'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { PersonalViewsPaidFeature } from '@baserow_premium/paidFeatures'
+const ViewOwnershipMenuLink = defineAsyncComponent(() => import('@baserow_premium/components/views/ViewOwnershipMenuLink'))
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 export class PersonalViewOwnershipType extends ViewOwnershipType {
   static getType() {

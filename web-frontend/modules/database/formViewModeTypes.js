@@ -1,7 +1,14 @@
+import { defineAsyncComponent } from 'vue'
 import { Registerable } from '@baserow/modules/core/registry'
 
-import FormViewModePreviewForm from '@baserow/modules/database/components/view/form/FormViewModePreviewForm'
-import FormViewModeForm from '@baserow/modules/database/components/view/form/FormViewModeForm'
+const FormViewModePreviewForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/view/form/FormViewModePreviewForm')
+)
+const FormViewModeForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/view/form/FormViewModeForm')
+)
 
 export class FormViewModeType extends Registerable {
   constructor(...args) {

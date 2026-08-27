@@ -1,12 +1,13 @@
+import { defineAsyncComponent } from 'vue'
 import { NotificationType } from '@baserow/modules/core/notificationTypes'
-
-import DataScanNewResultsNotification from '@baserow_enterprise/components/notifications/DataScanNewResultsNotification'
-import PeriodicDataSyncDeactivatedNotification from '@baserow_enterprise/components/notifications/PeriodicDataSyncDeactivatedNotification'
-import TwoWaySyncUpdateFailedNotification from '@baserow_enterprise/components/notifications/TwoWaySyncUpdateFailedNotification'
-import TwoWaySyncDeactivatedNotification from '@baserow_enterprise/components/notifications/TwoWaySyncDeactivatedNotification'
 import { PeriodicIntervalFieldsConfigureDataSyncType } from '@baserow_enterprise/configureDataSyncTypes'
 import { SyncedFieldsConfigureDataSyncType } from '@baserow/modules/database/configureDataSyncTypes'
 import { tableRouteResetViewIfNeeded } from '@baserow/modules/database/utils/routing'
+
+const DataScanNewResultsNotification = defineAsyncComponent(() => import('@baserow_enterprise/components/notifications/DataScanNewResultsNotification'))
+const PeriodicDataSyncDeactivatedNotification = defineAsyncComponent(() => import('@baserow_enterprise/components/notifications/PeriodicDataSyncDeactivatedNotification'))
+const TwoWaySyncUpdateFailedNotification = defineAsyncComponent(() => import('@baserow_enterprise/components/notifications/TwoWaySyncUpdateFailedNotification'))
+const TwoWaySyncDeactivatedNotification = defineAsyncComponent(() => import('@baserow_enterprise/components/notifications/TwoWaySyncDeactivatedNotification'))
 
 export class PeriodicDataSyncDeactivatedNotificationType extends NotificationType {
   static getType() {

@@ -1,10 +1,11 @@
+import { defineAsyncComponent } from 'vue'
 import {
   WebhookEventType,
   viewExample,
 } from '@baserow/modules/database/webhookEventTypes'
 import EnterpriseFeatures from '@baserow_enterprise/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { AdvancedWebhooksPaidFeature } from '@baserow_enterprise/paidFeatures'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 class EnterpriseWebhookEventType extends WebhookEventType {
   getDeactivatedText() {

@@ -1,9 +1,10 @@
+import { defineAsyncComponent } from 'vue'
 import {
   ServiceType,
   WorkflowActionServiceTypeMixin,
 } from '@baserow/modules/core/serviceTypes'
-import SlackWriteMessageServiceForm from '@baserow/modules/integrations/slack/components/services/SlackWriteMessageServiceForm'
 import { SlackBotIntegrationType } from '@baserow/modules/integrations/slack/integrationTypes'
+const SlackWriteMessageServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/slack/components/services/SlackWriteMessageServiceForm'))
 
 export class SlackWriteMessageServiceType extends WorkflowActionServiceTypeMixin(
   ServiceType

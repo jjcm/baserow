@@ -114,6 +114,7 @@ export default defineNuxtModule({
     )
 
     addPlugin(resolve('plugins/store.js'))
+    addPlugin({ src: resolve('plugins/deferredIconStyles.js'), mode: 'client' })
     addPlugin(resolve('plugins/filters.js'))
     addPlugin(resolve('plugins/vuexState.js'))
     addPlugin(resolve('plugin.js'))
@@ -208,6 +209,26 @@ export default defineNuxtModule({
 
     // Alias the npm import to our patched file
     nuxt.options.alias['iconoir/css/iconoir'] = patchedIconoirPath
+
+    // The icon set embeds every icon as an inline SVG mask, which makes it by
+    // far the largest part of the render-blocking stylesheet while first
+    // paint needs almost none of it. Generate a critical variant that keeps
+    // the base icon rules plus the handful of icons other stylesheets
+    // `@extend`, and let the full mask set load after boot through the
+    // deferredIconStyles plugin.
+    const criticalIconoirPath = resolve(
+      './assets/scss/vendor/iconoir-critical.scss'
+    )
+    const criticalIcons = ['nav-arrow-left', 'nav-arrow-right']
+    const iconRuleRegexp = /\.iconoir-[\w-]+::before\{[^{}]*\}/g
+    const criticalIconoirCss = patchedIconoirCss.replace(
+      iconRuleRegexp,
+      (rule) =>
+        criticalIcons.some((icon) => rule.startsWith(`.iconoir-${icon}::`))
+          ? rule
+          : ''
+    )
+    writeFileSync(criticalIconoirPath, criticalIconoirCss, 'utf-8')
 
     // Add the main scss file which contains all the generic scss code.
     nuxt.options.css.push(resolve('./assets/scss/default.scss'))

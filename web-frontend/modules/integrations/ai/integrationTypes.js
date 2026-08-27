@@ -1,5 +1,6 @@
+import { defineAsyncComponent } from 'vue'
 import { IntegrationType } from '@baserow/modules/core/integrationTypes'
-import AIForm from '@baserow/modules/integrations/ai/components/integrations/AIForm'
+const AIForm = defineAsyncComponent(() => import('@baserow/modules/integrations/ai/components/integrations/AIForm'))
 
 export class AIIntegrationType extends IntegrationType {
   static getType() {

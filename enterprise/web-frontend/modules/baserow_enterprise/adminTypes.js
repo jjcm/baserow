@@ -1,11 +1,12 @@
+import { defineAsyncComponent } from 'vue'
 import { AdminType } from '@baserow/modules/core/adminTypes'
 import EnterpriseFeatures from '@baserow_enterprise/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import {
   AuditLogPaidFeature,
   DataScannerPaidFeature,
   SSOPaidFeature,
 } from '@baserow_enterprise/paidFeatures'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 class EnterpriseAdminType extends AdminType {
   getDeactivatedModal() {

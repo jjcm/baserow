@@ -34,7 +34,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
               
               <label
                 class="control__label control__label--small"
-                for="v-0-0-10"
+                for="v-0-0-2"
               >
                 <span>
                   exportTableForm.viewLabel
@@ -55,7 +55,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
                     
                     <div
                       class="dropdown"
-                      id="v-0-0-10"
+                      id="v-0-0-2"
                       role="list"
                       tabindex="0"
                     >
@@ -182,7 +182,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
               
               <label
                 class="control__label control__label--small"
-                for="v-0-0-11"
+                for="v-0-0-3"
               >
                 <span>
                   exporterTypeChoices.formatLabel
@@ -241,11 +241,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
                           </div>
                           <!--v-if-->
                         </a>
-                        <teleport-stub
-                          to="body"
-                        >
-                          <!--v-if-->
-                        </teleport-stub>
+                        <!---->
                       </li>
                       <li>
                         <a
@@ -266,11 +262,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
                           </div>
                           <!--v-if-->
                         </a>
-                        <teleport-stub
-                          to="body"
-                        >
-                          <!--v-if-->
-                        </teleport-stub>
+                        <!---->
                       </li>
                       <li>
                         <a
@@ -291,11 +283,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
                           </div>
                           <!--v-if-->
                         </a>
-                        <teleport-stub
-                          to="body"
-                        >
-                          <!--v-if-->
-                        </teleport-stub>
+                        <!---->
                       </li>
                       <li>
                         <a
@@ -316,11 +304,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
                           </div>
                           <!--v-if-->
                         </a>
-                        <teleport-stub
-                          to="body"
-                        >
-                          <!--v-if-->
-                        </teleport-stub>
+                        <!---->
                       </li>
                       
                     </ul>
@@ -337,1626 +321,7 @@ exports[`Preview exportTableModal > Modal with no view 1`] = `
             <!--v-if-->
           </div>
         </div>
-        <div>
-          <div
-            class="row"
-          >
-            <div
-              class="col col-4"
-            >
-              <div
-                class="control margin-bottom-2"
-                data-form-error="false"
-              >
-                
-                <label
-                  class="control__label control__label--small"
-                  for="v-0-0-12"
-                >
-                  <span>
-                    tableCSVExporter.columnSeparatorLabel
-                  </span>
-                  <!--v-if-->
-                  <!--v-if-->
-                  <!--v-if-->
-                </label>
-                <div
-                  class="control__wrapper"
-                >
-                  <div
-                    class="control__elements"
-                  >
-                    <div
-                      class="control__elements-wrapper"
-                    >
-                      
-                      <div
-                        class="dropdown"
-                        id="v-0-0-12"
-                        role="list"
-                        tabindex="0"
-                      >
-                        <a
-                          class="dropdown__selected"
-                        >
-                          
-                          
-                          <!--v-if-->
-                          <!--v-if-->
-                          <span
-                            class="dropdown__selected-text"
-                            title=","
-                          >
-                            ,
-                          </span>
-                          
-                          
-                          <i
-                            class="dropdown__toggle-icon iconoir-nav-arrow-down"
-                          />
-                        </a>
-                        <div
-                          class="dropdown__items hidden"
-                        >
-                          <div
-                            class="select__search"
-                          >
-                            <i
-                              class="select__search-icon iconoir-search"
-                            />
-                            <input
-                              class="select__search-input"
-                              placeholder="action.search"
-                              tabindex="0"
-                              type="text"
-                            />
-                          </div>
-                          <ul
-                            class="select__items prevent-scroll"
-                            tabindex="-1"
-                          >
-                            
-                            <li
-                              class="select__item select__item--no-options visible active"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title=","
-                                  >
-                                    ,
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title=";"
-                                  >
-                                    ;
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="|"
-                                  >
-                                    |
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="<tab>"
-                                  >
-                                    &lt;tab&gt;
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="tableCSVExporter.recordSeparator (30)"
-                                  >
-                                    tableCSVExporter.recordSeparator (30)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="tableCSVExporter.unitSeparator (31)"
-                                  >
-                                    tableCSVExporter.unitSeparator (31)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            
-                          </ul>
-                          <!--v-if-->
-                          <!--v-if-->
-                        </div>
-                      </div>
-                      
-                    </div>
-                    <!--v-if-->
-                    
-                    
-                  </div>
-                  <!--v-if-->
-                </div>
-                
-              </div>
-            </div>
-            <div
-              class="col col-8"
-            >
-              <div
-                class="control margin-bottom-2"
-                data-form-error="false"
-              >
-                
-                <label
-                  class="control__label control__label--small"
-                  for="v-0-0-13"
-                >
-                  <span>
-                    tableCSVExporter.encodingLabel
-                  </span>
-                  <!--v-if-->
-                  <!--v-if-->
-                  <!--v-if-->
-                </label>
-                <div
-                  class="control__wrapper"
-                >
-                  <div
-                    class="control__elements"
-                  >
-                    <div
-                      class="control__elements-wrapper"
-                    >
-                      
-                      <div
-                        class="dropdown"
-                        id="v-0-0-13"
-                        role="list"
-                        tabindex="0"
-                      >
-                        <a
-                          class="dropdown__selected"
-                        >
-                          
-                          
-                          <!--v-if-->
-                          <!--v-if-->
-                          <span
-                            class="dropdown__selected-text"
-                            title="Unicode (UTF-8)"
-                          >
-                            Unicode (UTF-8)
-                          </span>
-                          
-                          
-                          <i
-                            class="dropdown__toggle-icon iconoir-nav-arrow-down"
-                          />
-                        </a>
-                        <div
-                          class="dropdown__items hidden"
-                        >
-                          <div
-                            class="select__search"
-                          >
-                            <i
-                              class="select__search-icon iconoir-search"
-                            />
-                            <input
-                              class="select__search-input"
-                              placeholder="action.search"
-                              tabindex="0"
-                              type="text"
-                            />
-                          </div>
-                          <ul
-                            class="select__items prevent-scroll"
-                            tabindex="-1"
-                          >
-                            
-                            <li
-                              class="select__item select__item--no-options visible active"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Unicode (UTF-8)"
-                                  >
-                                    Unicode (UTF-8)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Arabic (ISO-8859-6)"
-                                  >
-                                    Arabic (ISO-8859-6)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Arabic (Windows-1256)"
-                                  >
-                                    Arabic (Windows-1256)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Baltic (ISO-8859-4)"
-                                  >
-                                    Baltic (ISO-8859-4)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Baltic (windows-1257)"
-                                  >
-                                    Baltic (windows-1257)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Celtic (ISO-8859-14)"
-                                  >
-                                    Celtic (ISO-8859-14)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Central European (ISO-8859-2)"
-                                  >
-                                    Central European (ISO-8859-2)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Central European (Windows-1250)"
-                                  >
-                                    Central European (Windows-1250)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Chinese, Simplified (GBK)"
-                                  >
-                                    Chinese, Simplified (GBK)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Chinese (GB18030)"
-                                  >
-                                    Chinese (GB18030)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Chinese Traditional (Big5)"
-                                  >
-                                    Chinese Traditional (Big5)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Cyrillic (KOI8-R)"
-                                  >
-                                    Cyrillic (KOI8-R)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Cyrillic (KOI8-U)"
-                                  >
-                                    Cyrillic (KOI8-U)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Cyrillic (ISO-8859-5)"
-                                  >
-                                    Cyrillic (ISO-8859-5)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Cyrillic (Windows-1251)"
-                                  >
-                                    Cyrillic (Windows-1251)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Cyrillic Mac OS (x-mac-cyrillic)"
-                                  >
-                                    Cyrillic Mac OS (x-mac-cyrillic)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Greek (ISO-8859-7)"
-                                  >
-                                    Greek (ISO-8859-7)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Greek (Windows-1253)"
-                                  >
-                                    Greek (Windows-1253)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Hebrew (ISO-8859-8)"
-                                  >
-                                    Hebrew (ISO-8859-8)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Hebrew (Windows-1255)"
-                                  >
-                                    Hebrew (Windows-1255)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Japanese (EUC-JP)"
-                                  >
-                                    Japanese (EUC-JP)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Japanese (ISO-2022-JP)"
-                                  >
-                                    Japanese (ISO-2022-JP)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Japanese (Shift-JIS)"
-                                  >
-                                    Japanese (Shift-JIS)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Korean (EUC-KR)"
-                                  >
-                                    Korean (EUC-KR)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Macintosh"
-                                  >
-                                    Macintosh
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Nordic (ISO-8859-10)"
-                                  >
-                                    Nordic (ISO-8859-10)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="South-Eastern European (ISO-8859-16)"
-                                  >
-                                    South-Eastern European (ISO-8859-16)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Thai (Windows-874)"
-                                  >
-                                    Thai (Windows-874)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Turkish (Windows-1254)"
-                                  >
-                                    Turkish (Windows-1254)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Vietnamese (Windows-1258)"
-                                  >
-                                    Vietnamese (Windows-1258)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Western European (ISO-8859-1)"
-                                  >
-                                    Western European (ISO-8859-1)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Western European (Windows-1252)"
-                                  >
-                                    Western European (Windows-1252)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            <li
-                              class="select__item select__item--no-options visible"
-                              role="listitem"
-                            >
-                              <a
-                                class="select__item-link"
-                              >
-                                <div
-                                  class="select__item-name"
-                                >
-                                  <!--v-if-->
-                                  
-                                  <!--v-if-->
-                                  <!--v-if-->
-                                  <span
-                                    class="select__item-name-text"
-                                    title="Latin 3 (ISO-8859-3)"
-                                  >
-                                    Latin 3 (ISO-8859-3)
-                                  </span>
-                                  
-                                </div>
-                                <!--v-if-->
-                              </a>
-                              <i
-                                class="select__item-active-icon iconoir-check"
-                              />
-                            </li>
-                            
-                          </ul>
-                          <!--v-if-->
-                          <!--v-if-->
-                        </div>
-                      </div>
-                      
-                    </div>
-                    <!--v-if-->
-                    
-                    
-                  </div>
-                  <!--v-if-->
-                </div>
-                
-              </div>
-            </div>
-          </div>
-          <div
-            class="row"
-          >
-            <div
-              class="col col-6"
-            >
-              <div
-                class="control margin-bottom-2"
-                data-form-error="false"
-              >
-                
-                <label
-                  class="control__label control__label--small"
-                  for="v-0-0-14"
-                >
-                  <span>
-                    tableCSVExporter.includeHeader
-                  </span>
-                  <!--v-if-->
-                  <!--v-if-->
-                  <!--v-if-->
-                </label>
-                <div
-                  class="control__wrapper"
-                >
-                  <div
-                    class="control__elements"
-                  >
-                    <div
-                      class="control__elements-wrapper"
-                    >
-                      
-                      <label
-                        class="checkbox checkbox--checked"
-                      >
-                        <input
-                          checked=""
-                          class="checkbox__native"
-                          id="checkboxv-0-0-15"
-                          type="checkbox"
-                        />
-                        <div
-                          class="checkbox__button"
-                        >
-                          <svg
-                            class="checkbox__tick"
-                            fill="none"
-                            height="8"
-                            viewBox="0 0 9 8"
-                            width="9"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g
-                              clip-path="url(#clipv-0-0-15)"
-                            >
-                              <path
-                                d="M1.5179 4.4821L3.18211 6.18211L7.42475 2.15368"
-                                stroke="white"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                              />
-                            </g>
-                            <defs>
-                              <clippath
-                                id="clipv-0-0-15"
-                              >
-                                <rect
-                                  fill="white"
-                                  height="8"
-                                  transform="translate(0.5)"
-                                  width="8"
-                                />
-                              </clippath>
-                            </defs>
-                          </svg>
-                          <svg
-                            class="checkbox__tick-indeterminate"
-                            fill="none"
-                            height="8"
-                            style="display: none;"
-                            viewBox="0 0 8 8"
-                            width="8"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M1.5 4L6.5 4"
-                              stroke="white"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                            />
-                          </svg>
-                        </div>
-                        <span
-                          class="checkbox__label"
-                        >
-                          
-                          common.yes
-                          
-                        </span>
-                      </label>
-                      
-                    </div>
-                    <!--v-if-->
-                    
-                    
-                  </div>
-                  <!--v-if-->
-                </div>
-                
-              </div>
-            </div>
-          </div>
-          <div
-            class="row"
-          >
-            <div
-              class="col col-6"
-            >
-              <div
-                class="control"
-                data-form-error="false"
-              >
-                
-                <label
-                  class="control__label control__label--small"
-                  for="v-0-0-16"
-                >
-                  <span>
-                    exportTableForm.includeRowId
-                  </span>
-                  <!--v-if-->
-                  <!--v-if-->
-                  <!--v-if-->
-                </label>
-                <div
-                  class="control__wrapper"
-                >
-                  <div
-                    class="control__elements"
-                  >
-                    <div
-                      class="control__elements-wrapper"
-                    >
-                      
-                      <label
-                        class="checkbox checkbox--checked"
-                      >
-                        <input
-                          checked=""
-                          class="checkbox__native"
-                          id="checkboxv-0-0-17"
-                          type="checkbox"
-                        />
-                        <div
-                          class="checkbox__button"
-                        >
-                          <svg
-                            class="checkbox__tick"
-                            fill="none"
-                            height="8"
-                            viewBox="0 0 9 8"
-                            width="9"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g
-                              clip-path="url(#clipv-0-0-17)"
-                            >
-                              <path
-                                d="M1.5179 4.4821L3.18211 6.18211L7.42475 2.15368"
-                                stroke="white"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                              />
-                            </g>
-                            <defs>
-                              <clippath
-                                id="clipv-0-0-17"
-                              >
-                                <rect
-                                  fill="white"
-                                  height="8"
-                                  transform="translate(0.5)"
-                                  width="8"
-                                />
-                              </clippath>
-                            </defs>
-                          </svg>
-                          <svg
-                            class="checkbox__tick-indeterminate"
-                            fill="none"
-                            height="8"
-                            style="display: none;"
-                            viewBox="0 0 8 8"
-                            width="8"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M1.5 4L6.5 4"
-                              stroke="white"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                            />
-                          </svg>
-                        </div>
-                        <span
-                          class="checkbox__label"
-                        >
-                          
-                          common.yes
-                          
-                        </span>
-                      </label>
-                      
-                    </div>
-                    <!--v-if-->
-                    
-                    
-                  </div>
-                  <!--v-if-->
-                </div>
-                
-              </div>
-            </div>
-            <div
-              class="col col-6"
-            >
-              <div
-                class="control"
-                data-form-error="false"
-              >
-                
-                <label
-                  class="control__label control__label--small"
-                  for="v-0-0-18"
-                >
-                  <span>
-                    exportTableForm.includePrimaryField
-                  </span>
-                  <!--v-if-->
-                  <!--v-if-->
-                  <!--v-if-->
-                </label>
-                <div
-                  class="control__wrapper"
-                >
-                  <div
-                    class="control__elements"
-                  >
-                    <div
-                      class="control__elements-wrapper"
-                    >
-                      
-                      <label
-                        class="checkbox checkbox--checked"
-                      >
-                        <input
-                          checked=""
-                          class="checkbox__native"
-                          id="checkboxv-0-0-19"
-                          type="checkbox"
-                        />
-                        <div
-                          class="checkbox__button"
-                        >
-                          <svg
-                            class="checkbox__tick"
-                            fill="none"
-                            height="8"
-                            viewBox="0 0 9 8"
-                            width="9"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g
-                              clip-path="url(#clipv-0-0-19)"
-                            >
-                              <path
-                                d="M1.5179 4.4821L3.18211 6.18211L7.42475 2.15368"
-                                stroke="white"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                              />
-                            </g>
-                            <defs>
-                              <clippath
-                                id="clipv-0-0-19"
-                              >
-                                <rect
-                                  fill="white"
-                                  height="8"
-                                  transform="translate(0.5)"
-                                  width="8"
-                                />
-                              </clippath>
-                            </defs>
-                          </svg>
-                          <svg
-                            class="checkbox__tick-indeterminate"
-                            fill="none"
-                            height="8"
-                            style="display: none;"
-                            viewBox="0 0 8 8"
-                            width="8"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M1.5 4L6.5 4"
-                              stroke="white"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                            />
-                          </svg>
-                        </div>
-                        <span
-                          class="checkbox__label"
-                        >
-                          
-                          common.yes
-                          
-                        </span>
-                      </label>
-                      
-                    </div>
-                    <!--v-if-->
-                    
-                    
-                  </div>
-                  <!--v-if-->
-                </div>
-                
-              </div>
-            </div>
-          </div>
-        </div>
+        <!---->
         
         <div
           class="modal-progress__actions"
@@ -2035,7 +400,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
               
               <label
                 class="control__label control__label--small"
-                for="v-0-0-10"
+                for="v-0-0-2"
               >
                 <span>
                   exportTableForm.viewLabel
@@ -2056,7 +421,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                     
                     <div
                       class="dropdown"
-                      id="v-0-0-10"
+                      id="v-0-0-2"
                       role="list"
                       tabindex="0"
                     >
@@ -2185,7 +550,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
               
               <label
                 class="control__label control__label--small"
-                for="v-0-0-11"
+                for="v-0-0-3"
               >
                 <span>
                   exporterTypeChoices.formatLabel
@@ -2354,7 +719,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                 
                 <label
                   class="control__label control__label--small"
-                  for="v-0-0-12"
+                  for="v-0-0-9-0"
                 >
                   <span>
                     tableCSVExporter.columnSeparatorLabel
@@ -2375,7 +740,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                       
                       <div
                         class="dropdown"
-                        id="v-0-0-12"
+                        id="v-0-0-9-0"
                         role="list"
                         tabindex="0"
                       >
@@ -2614,7 +979,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                 
                 <label
                   class="control__label control__label--small"
-                  for="v-0-0-13"
+                  for="v-0-0-9-1"
                 >
                   <span>
                     tableCSVExporter.encodingLabel
@@ -2635,7 +1000,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                       
                       <div
                         class="dropdown"
-                        id="v-0-0-13"
+                        id="v-0-0-9-1"
                         role="list"
                         tabindex="0"
                       >
@@ -3634,7 +1999,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                 
                 <label
                   class="control__label control__label--small"
-                  for="v-0-0-14"
+                  for="v-0-0-9-2"
                 >
                   <span>
                     tableCSVExporter.includeHeader
@@ -3659,7 +2024,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                         <input
                           checked=""
                           class="checkbox__native"
-                          id="checkboxv-0-0-15"
+                          id="checkboxv-0-0-9-3"
                           type="checkbox"
                         />
                         <div
@@ -3674,7 +2039,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                             xmlns="http://www.w3.org/2000/svg"
                           >
                             <g
-                              clip-path="url(#clipv-0-0-15)"
+                              clip-path="url(#clipv-0-0-9-3)"
                             >
                               <path
                                 d="M1.5179 4.4821L3.18211 6.18211L7.42475 2.15368"
@@ -3686,7 +2051,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                             </g>
                             <defs>
                               <clippath
-                                id="clipv-0-0-15"
+                                id="clipv-0-0-9-3"
                               >
                                 <rect
                                   fill="white"
@@ -3748,7 +2113,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                 
                 <label
                   class="control__label control__label--small"
-                  for="v-0-0-16"
+                  for="v-0-0-9-4"
                 >
                   <span>
                     exportTableForm.includeRowId
@@ -3773,7 +2138,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                         <input
                           checked=""
                           class="checkbox__native"
-                          id="checkboxv-0-0-17"
+                          id="checkboxv-0-0-9-5"
                           type="checkbox"
                         />
                         <div
@@ -3788,7 +2153,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                             xmlns="http://www.w3.org/2000/svg"
                           >
                             <g
-                              clip-path="url(#clipv-0-0-17)"
+                              clip-path="url(#clipv-0-0-9-5)"
                             >
                               <path
                                 d="M1.5179 4.4821L3.18211 6.18211L7.42475 2.15368"
@@ -3800,7 +2165,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                             </g>
                             <defs>
                               <clippath
-                                id="clipv-0-0-17"
+                                id="clipv-0-0-9-5"
                               >
                                 <rect
                                   fill="white"
@@ -3858,7 +2223,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                 
                 <label
                   class="control__label control__label--small"
-                  for="v-0-0-18"
+                  for="v-0-0-9-6"
                 >
                   <span>
                     exportTableForm.includePrimaryField
@@ -3883,7 +2248,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                         <input
                           checked=""
                           class="checkbox__native"
-                          id="checkboxv-0-0-19"
+                          id="checkboxv-0-0-9-7"
                           type="checkbox"
                         />
                         <div
@@ -3898,7 +2263,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                             xmlns="http://www.w3.org/2000/svg"
                           >
                             <g
-                              clip-path="url(#clipv-0-0-19)"
+                              clip-path="url(#clipv-0-0-9-7)"
                             >
                               <path
                                 d="M1.5179 4.4821L3.18211 6.18211L7.42475 2.15368"
@@ -3910,7 +2275,7 @@ exports[`Preview exportTableModal > Modal with view 1`] = `
                             </g>
                             <defs>
                               <clippath
-                                id="clipv-0-0-19"
+                                id="clipv-0-0-9-7"
                               >
                                 <rect
                                   fill="white"

@@ -100,6 +100,13 @@ describe('RowComment component', () => {
     wrapper.findComponent(RowCommentContext).vm.$emit('edit')
     await flushPromises()
 
+    // The editor is an async component; wait until its chunk has loaded.
+    await vi.waitFor(() => {
+      expect(wrapper.findComponent({ name: 'RichTextEditor' }).exists()).toBe(
+        true
+      )
+    })
+
     wrapper
       .findComponent({ name: 'RichTextEditor' })
       .vm.editor.commands.insertContent('changed ')

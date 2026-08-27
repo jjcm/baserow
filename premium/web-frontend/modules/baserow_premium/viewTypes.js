@@ -1,23 +1,16 @@
+import { defineAsyncComponent } from 'vue'
+// View surfaces are loaded lazily so they stay out of the entry bundle.
 import {
   BaseBufferedRowViewTypeMixin,
   ViewType,
 } from '@baserow/modules/database/viewTypes'
 import { SingleSelectFieldType } from '@baserow/modules/database/fieldTypes'
-import KanbanView from '@baserow_premium/components/views/kanban/KanbanView'
-import CalendarView from '@baserow_premium/components/views/calendar/CalendarView'
-import TimelineView from '@baserow_premium/components/views/timeline/TimelineView'
-import KanbanViewHeader from '@baserow_premium/components/views/kanban/KanbanViewHeader'
-import CalendarViewHeader from '@baserow_premium/components/views/calendar/CalendarViewHeader'
-import TimelineViewHeader from '@baserow_premium/components/views/timeline/TimelineViewHeader'
 import PremiumFeatures from '@baserow_premium/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import {
   isAdhocFiltering,
   isAdhocSorting,
   maxPossibleOrderValue,
 } from '@baserow/modules/database/utils/view'
-import CalendarCreateIcalSharedViewLink from '@baserow_premium/components/views/calendar/CalendarCreateIcalSharedViewLink'
-import CalendarSharingIcalSlugSection from '@baserow_premium/components/views/calendar/CalendarSharingIcalSlugSection'
 import {
   getDateField,
   dateSettinsAreValid,
@@ -28,6 +21,33 @@ import {
   TimelineViewPaidFeature,
 } from '@baserow_premium/paidFeatures'
 import { waitFor } from '@baserow/modules/core/utils/queue'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
+const KanbanView = defineAsyncComponent(
+  () => import('@baserow_premium/components/views/kanban/KanbanView')
+)
+const CalendarView = defineAsyncComponent(
+  () => import('@baserow_premium/components/views/calendar/CalendarView')
+)
+const TimelineView = defineAsyncComponent(
+  () => import('@baserow_premium/components/views/timeline/TimelineView')
+)
+const KanbanViewHeader = defineAsyncComponent(
+  () => import('@baserow_premium/components/views/kanban/KanbanViewHeader')
+)
+const CalendarViewHeader = defineAsyncComponent(
+  () => import('@baserow_premium/components/views/calendar/CalendarViewHeader')
+)
+const TimelineViewHeader = defineAsyncComponent(
+  () => import('@baserow_premium/components/views/timeline/TimelineViewHeader')
+)
+const CalendarCreateIcalSharedViewLink = defineAsyncComponent(
+  () =>
+    import('@baserow_premium/components/views/calendar/CalendarCreateIcalSharedViewLink')
+)
+const CalendarSharingIcalSlugSection = defineAsyncComponent(
+  () =>
+    import('@baserow_premium/components/views/calendar/CalendarSharingIcalSlugSection')
+)
 
 class PremiumViewType extends ViewType {
   getDeactivatedText() {
