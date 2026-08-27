@@ -1,0 +1,8 @@
+// The full icon set: every icon is an inline SVG mask, which together makes
+// up most of the application's CSS. This file is intentionally kept out of
+// the render-blocking stylesheet and loaded right after boot by the
+// deferredIconStyles plugin, so first paint does not wait on icon artwork.
+@import 'colors';
+@import 'variables';
+@import 'vendor/iconoir';
+@import 'icons';

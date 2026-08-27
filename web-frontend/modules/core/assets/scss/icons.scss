@@ -1,28 +1,16 @@
 /* stylelint-disable scss/operator-no-unspaced */
+
+// Only the icon artwork lives here; the shared placeholder and layout rules
+// are in icons-base.scss, which stays render-blocking. This file is part of
+// the deferred icon stylesheet (icons-deferred.scss).
 @mixin baserow-icon($name) {
   &::before {
     mask-image: url('@baserow/modules/core/assets/icons/' + $name + '.svg');
   }
 }
 
-%icon {
-  /* stylelint-disable-next-line scss/at-extend-no-missing-placeholder */
-  @extend [class^='iconoir-'], [class*=' iconoir-'];
-}
-
-/* prettier-ignore */
-*[class^='baserow-icon-'],
-*[class*=' baserow-icon-'] {
-  @extend %icon;
-}
-
 @each $icon in $baserow-icons {
   .#{$baserow-icon-prefix}#{$icon} {
     @include baserow-icon($icon);
   }
-}
-
-*[class^='iconoir-'],
-*[class*=' iconoir-'] {
-  vertical-align: middle;
 }

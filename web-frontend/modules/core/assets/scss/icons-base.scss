@@ -1,0 +1,19 @@
+// Render-blocking icon plumbing: the shared placeholder and base layout
+// rules. The actual icon artwork (the SVG masks) lives in icons.scss, which
+// is loaded after boot via icons-deferred.scss.
+
+%icon {
+  /* stylelint-disable-next-line scss/at-extend-no-missing-placeholder */
+  @extend [class^='iconoir-'], [class*=' iconoir-'];
+}
+
+/* prettier-ignore */
+*[class^='baserow-icon-'],
+*[class*=' baserow-icon-'] {
+  @extend %icon;
+}
+
+*[class^='iconoir-'],
+*[class*=' iconoir-'] {
+  vertical-align: middle;
+}
