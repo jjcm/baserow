@@ -1,6 +1,10 @@
+import { defineAsyncComponent } from 'vue'
 import { JobType } from '@baserow/modules/core/jobTypes'
 
-import SidebarItemPendingJob from '@baserow/modules/core/components/sidebar/SidebarItemPendingJob.vue'
+const SidebarItemPendingJob = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/core/components/sidebar/SidebarItemPendingJob.vue')
+)
 
 export class DuplicateTableJobType extends JobType {
   static getType() {

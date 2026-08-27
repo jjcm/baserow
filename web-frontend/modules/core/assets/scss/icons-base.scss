@@ -1,3 +1,5 @@
+/* stylelint-disable scss/operator-no-unspaced */
+
 // Render-blocking icon plumbing: the shared placeholder and base layout
 // rules. The actual icon artwork (the SVG masks) lives in icons.scss, which
 // is loaded after boot via icons-deferred.scss.

@@ -1,3 +1,4 @@
+import { defineAsyncComponent } from 'vue'
 import BigNumber from 'bignumber.js'
 import { FF_BUTTON_FIELD } from '@baserow/modules/core/plugins/featureFlags'
 import {
@@ -32,19 +33,6 @@ import {
   plainTextToMarkdown,
   richMarkdownToPlainText,
 } from '@baserow/modules/core/editor/richTextClipboard'
-import FieldNumberSubForm from '@baserow/modules/database/components/field/FieldNumberSubForm'
-import FieldAutonumberSubForm from '@baserow/modules/database/components/field/FieldAutonumberSubForm'
-import FieldDurationSubForm from '@baserow/modules/database/components/field/FieldDurationSubForm'
-import FieldRatingSubForm from '@baserow/modules/database/components/field/FieldRatingSubForm'
-import FieldTextSubForm from '@baserow/modules/database/components/field/FieldTextSubForm'
-import FieldLongTextSubForm from '@baserow/modules/database/components/field/FieldLongTextSubForm'
-import FieldDateSubForm from '@baserow/modules/database/components/field/FieldDateSubForm'
-import FieldLinkRowSubForm from '@baserow/modules/database/components/field/FieldLinkRowSubForm'
-import FieldMultipleSelectOptionsSubForm from '@baserow/modules/database/components/field/FieldMultipleSelectOptionsSubForm'
-import FieldSingleSelectOptionsSubForm from '@baserow/modules/database/components/field/FieldSingleSelectOptionsSubForm'
-import FieldCollaboratorSubForm from '@baserow/modules/database/components/field/FieldCollaboratorSubForm'
-import FieldPasswordSubForm from '@baserow/modules/database/components/field/FieldPasswordSubForm'
-import FieldBooleanSubForm from '@baserow/modules/database/components/field/FieldBooleanSubForm'
 
 import GridViewFieldText from '@baserow/modules/database/components/view/grid/fields/GridViewFieldText'
 import GridViewFieldLongText from '@baserow/modules/database/components/view/grid/fields/GridViewFieldLongText'
@@ -90,29 +78,6 @@ import FunctionalGridViewFieldLastModifiedBy from '@baserow/modules/database/com
 import FunctionalGridVIewFieldPassword from '@baserow/modules/database/components/view/grid/fields/FunctionalGridVIewFieldPassword.vue'
 import FunctionalGridViewFieldFormViewEditRow from '@baserow/modules/database/components/view/grid/fields/FunctionalGridViewFieldFormViewEditRow'
 
-import RowEditFieldText from '@baserow/modules/database/components/row/RowEditFieldText'
-import RowEditFieldLongText from '@baserow/modules/database/components/row/RowEditFieldLongText'
-import RowEditFieldRichText from '@baserow/modules/database/components/row/RowEditFieldRichText'
-import RowEditFieldURL from '@baserow/modules/database/components/row/RowEditFieldURL'
-import RowEditFieldEmail from '@baserow/modules/database/components/row/RowEditFieldEmail'
-import RowEditFieldLinkRow from '@baserow/modules/database/components/row/RowEditFieldLinkRow'
-import RowEditFieldNumber from '@baserow/modules/database/components/row/RowEditFieldNumber'
-import RowEditFieldDuration from '@baserow/modules/database/components/row/RowEditFieldDuration'
-import RowEditFieldRating from '@baserow/modules/database/components/row/RowEditFieldRating'
-import RowEditFieldBoolean from '@baserow/modules/database/components/row/RowEditFieldBoolean'
-import RowEditFieldDate from '@baserow/modules/database/components/row/RowEditFieldDate'
-import RowEditFieldDateReadOnly from '@baserow/modules/database/components/row/RowEditFieldDateReadOnly'
-import RowEditFieldFile from '@baserow/modules/database/components/row/RowEditFieldFile'
-import RowEditFieldSingleSelect from '@baserow/modules/database/components/row/RowEditFieldSingleSelect'
-import RowEditFieldMultipleSelect from '@baserow/modules/database/components/row/RowEditFieldMultipleSelect'
-import RowEditFieldPhoneNumber from '@baserow/modules/database/components/row/RowEditFieldPhoneNumber'
-import RowEditFieldMultipleCollaborators from '@baserow/modules/database/components/row/RowEditFieldMultipleCollaborators'
-import RowEditFieldUUID from '@baserow/modules/database/components/row/RowEditFieldUUID'
-import RowEditFieldAutonumber from '@baserow/modules/database/components/row/RowEditFieldAutonumber'
-import RowEditFieldLastModifiedBy from '@baserow/modules/database/components/row/RowEditFieldLastModifiedBy'
-import RowEditFieldPassword from '@baserow/modules/database/components/row/RowEditFieldPassword'
-import RowEditFieldFormViewEditRow from '@baserow/modules/database/components/row/RowEditFieldFormViewEditRow'
-
 import RowCardFieldBoolean from '@baserow/modules/database/components/card/RowCardFieldBoolean'
 import RowCardFieldDate from '@baserow/modules/database/components/card/RowCardFieldDate'
 import RowCardFieldDuration from '@baserow/modules/database/components/card/RowCardFieldDuration'
@@ -139,19 +104,6 @@ import RowCardFieldLastModifiedBy from '@baserow/modules/database/components/car
 import RowCardFieldPassword from '@baserow/modules/database/components/card/RowCardFieldPassword'
 import RowCardFieldFormViewEditRow from '@baserow/modules/database/components/card/RowCardFieldFormViewEditRow'
 
-import RowHistoryFieldText from '@baserow/modules/database/components/row/RowHistoryFieldText'
-import RowHistoryFieldRichText from '@baserow/modules/database/components/row/RowHistoryFieldRichText'
-import RowHistoryFieldDate from '@baserow/modules/database/components/row/RowHistoryFieldDate'
-import RowHistoryFieldNumber from '@baserow/modules/database/components/row/RowHistoryFieldNumber'
-import RowHistoryFieldDuration from '@baserow/modules/database/components/row/RowHistoryFieldDuration'
-import RowHistoryFieldMultipleCollaborators from '@baserow/modules/database/components/row/RowHistoryFieldMultipleCollaborators'
-import RowHistoryFieldFile from '@baserow/modules/database/components/row/RowHistoryFieldFile'
-import RowHistoryFieldMultipleSelect from '@baserow/modules/database/components/row/RowHistoryFieldMultipleSelect'
-import RowHistoryFieldSingleSelect from '@baserow/modules/database/components/row/RowHistoryFieldSingleSelect'
-import RowHistoryFieldBoolean from '@baserow/modules/database/components/row/RowHistoryFieldBoolean'
-import RowHistoryFieldLinkRow from '@baserow/modules/database/components/row/RowHistoryFieldLinkRow'
-import RowHistoryFieldPassword from '@baserow/modules/database/components/row/RowHistoryFieldPassword'
-
 import FormViewFieldLinkRow from '@baserow/modules/database/components/view/form/FormViewFieldLinkRow'
 import FormViewFieldMultipleLinkRow from '@baserow/modules/database/components/view/form/FormViewFieldMultipleLinkRow'
 import FormViewFieldMultipleSelectCheckboxes from '@baserow/modules/database/components/view/form/FormViewFieldMultipleSelectCheckboxes'
@@ -171,11 +123,6 @@ import {
   genericStartsWithFilter,
 } from '@baserow/modules/database/utils/fieldFilters'
 import GridViewFieldFormula from '@baserow/modules/database/components/view/grid/fields/GridViewFieldFormula'
-import FieldFormulaSubForm from '@baserow/modules/database/components/field/FieldFormulaSubForm'
-import FieldLookupSubForm from '@baserow/modules/database/components/field/FieldLookupSubForm'
-import FieldCountSubForm from '@baserow/modules/database/components/field/FieldCountSubForm'
-import FieldRollupSubForm from '@baserow/modules/database/components/field/FieldRollupSubForm'
-import RowEditFieldFormula from '@baserow/modules/database/components/row/RowEditFieldFormula'
 import {
   DEFAULT_FORM_VIEW_FIELD_COMPONENT_KEY,
   DEFAULT_SORT_TYPE_KEY,
@@ -189,12 +136,201 @@ import { trueValues } from '@baserow/modules/core/utils/constants'
 import ViewFilterTypeNumber from '@baserow/modules/database/components/view/ViewFilterTypeNumber.vue'
 import ViewFilterTypeDuration from '@baserow/modules/database/components/view/ViewFilterTypeDuration.vue'
 import FormViewFieldOptionsAllowedSelectOptions from '@baserow/modules/database/components/view/form/FormViewFieldOptionsAllowedSelectOptions'
-import FieldFormViewEditRowSubForm from '@baserow/modules/database/components/field/FieldFormViewEditRowSubForm'
-import FieldButtonSubForm from '@baserow/modules/database/components/field/FieldButtonSubForm'
 import GridViewFieldButtonField from '@baserow/modules/database/components/view/grid/fields/GridViewFieldButtonField'
 import FunctionalGridViewFieldButtonField from '@baserow/modules/database/components/view/grid/fields/FunctionalGridViewFieldButtonField'
-import RowEditFieldButtonField from '@baserow/modules/database/components/row/RowEditFieldButtonField'
 import RowCardFieldButtonField from '@baserow/modules/database/components/card/RowCardFieldButtonField'
+const FieldNumberSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldNumberSubForm')
+)
+const FieldAutonumberSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldAutonumberSubForm')
+)
+const FieldDurationSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldDurationSubForm')
+)
+const FieldRatingSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldRatingSubForm')
+)
+const FieldTextSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldTextSubForm')
+)
+const FieldLongTextSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldLongTextSubForm')
+)
+const FieldDateSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldDateSubForm')
+)
+const FieldLinkRowSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldLinkRowSubForm')
+)
+const FieldMultipleSelectOptionsSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldMultipleSelectOptionsSubForm')
+)
+const FieldSingleSelectOptionsSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldSingleSelectOptionsSubForm')
+)
+const FieldCollaboratorSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldCollaboratorSubForm')
+)
+const FieldPasswordSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldPasswordSubForm')
+)
+const FieldBooleanSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldBooleanSubForm')
+)
+
+const RowEditFieldText = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldText')
+)
+const RowEditFieldLongText = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldLongText')
+)
+const RowEditFieldRichText = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldRichText')
+)
+const RowEditFieldURL = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldURL')
+)
+const RowEditFieldEmail = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldEmail')
+)
+const RowEditFieldLinkRow = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldLinkRow')
+)
+const RowEditFieldNumber = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldNumber')
+)
+const RowEditFieldDuration = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldDuration')
+)
+const RowEditFieldRating = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldRating')
+)
+const RowEditFieldBoolean = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldBoolean')
+)
+const RowEditFieldDate = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldDate')
+)
+const RowEditFieldDateReadOnly = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldDateReadOnly')
+)
+const RowEditFieldFile = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldFile')
+)
+const RowEditFieldSingleSelect = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldSingleSelect')
+)
+const RowEditFieldMultipleSelect = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldMultipleSelect')
+)
+const RowEditFieldPhoneNumber = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldPhoneNumber')
+)
+const RowEditFieldMultipleCollaborators = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldMultipleCollaborators')
+)
+const RowEditFieldUUID = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldUUID')
+)
+const RowEditFieldAutonumber = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldAutonumber')
+)
+const RowEditFieldLastModifiedBy = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldLastModifiedBy')
+)
+const RowEditFieldPassword = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldPassword')
+)
+const RowEditFieldFormViewEditRow = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldFormViewEditRow')
+)
+
+const RowHistoryFieldText = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowHistoryFieldText')
+)
+const RowHistoryFieldRichText = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldRichText')
+)
+const RowHistoryFieldDate = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowHistoryFieldDate')
+)
+const RowHistoryFieldNumber = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowHistoryFieldNumber')
+)
+const RowHistoryFieldDuration = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldDuration')
+)
+const RowHistoryFieldMultipleCollaborators = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldMultipleCollaborators')
+)
+const RowHistoryFieldFile = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowHistoryFieldFile')
+)
+const RowHistoryFieldMultipleSelect = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldMultipleSelect')
+)
+const RowHistoryFieldSingleSelect = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldSingleSelect')
+)
+const RowHistoryFieldBoolean = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldBoolean')
+)
+const RowHistoryFieldLinkRow = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldLinkRow')
+)
+const RowHistoryFieldPassword = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowHistoryFieldPassword')
+)
+const FieldFormulaSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldFormulaSubForm')
+)
+const FieldLookupSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldLookupSubForm')
+)
+const FieldCountSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldCountSubForm')
+)
+const FieldRollupSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldRollupSubForm')
+)
+const RowEditFieldFormula = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/row/RowEditFieldFormula')
+)
+const FieldFormViewEditRowSubForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/FieldFormViewEditRowSubForm')
+)
+const FieldButtonSubForm = defineAsyncComponent(
+  () => import('@baserow/modules/database/components/field/FieldButtonSubForm')
+)
+const RowEditFieldButtonField = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/row/RowEditFieldButtonField')
+)
 
 export class FieldType extends Registerable {
   /**

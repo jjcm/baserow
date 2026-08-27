@@ -1,7 +1,14 @@
+import { defineAsyncComponent } from 'vue'
 import { Registerable } from '@baserow/modules/core/registry'
 
-import ICalCalendarDataSync from '@baserow/modules/database/components/dataSync/ICalCalendarDataSync'
-import PostgreSQLDataSync from '@baserow/modules/database/components/dataSync/PostgreSQLDataSync'
+const ICalCalendarDataSync = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/dataSync/ICalCalendarDataSync')
+)
+const PostgreSQLDataSync = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/dataSync/PostgreSQLDataSync')
+)
 
 export class DataSyncType extends Registerable {
   /**

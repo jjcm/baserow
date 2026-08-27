@@ -1,11 +1,30 @@
+import { defineAsyncComponent } from 'vue'
 import { NotificationType } from '@baserow/modules/core/notificationTypes'
-import NotificationSenderInitialsIcon from '@baserow/modules/core/components/notifications/NotificationSenderInitialsIcon'
-import CollaboratorAddedToRowNotification from '@baserow/modules/database/components/notifications/CollaboratorAddedToRowNotification'
-import UserMentionInRichTextFieldNotification from '@baserow/modules/database/components/notifications/UserMentionInRichTextFieldNotification'
-import FormSubmittedNotification from '@baserow/modules/database/components/notifications/FormSubmittedNotification'
-import WebhookDeactivatedNotification from '@baserow/modules/database/components/notifications/WebhookDeactivatedNotification'
-import WebhookPayloadTooLargeNotification from '@baserow/modules/database/components/notifications/WebhookPayloadTooLargeNotification'
 import { tableRouteResetViewIfNeeded } from '@baserow/modules/database/utils/routing'
+const NotificationSenderInitialsIcon = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/core/components/notifications/NotificationSenderInitialsIcon')
+)
+const CollaboratorAddedToRowNotification = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/notifications/CollaboratorAddedToRowNotification')
+)
+const UserMentionInRichTextFieldNotification = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/notifications/UserMentionInRichTextFieldNotification')
+)
+const FormSubmittedNotification = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/notifications/FormSubmittedNotification')
+)
+const WebhookDeactivatedNotification = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/notifications/WebhookDeactivatedNotification')
+)
+const WebhookPayloadTooLargeNotification = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/notifications/WebhookPayloadTooLargeNotification')
+)
 
 export class CollaboratorAddedToRowNotificationType extends NotificationType {
   static getType() {

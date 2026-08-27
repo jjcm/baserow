@@ -12,7 +12,7 @@ let previewMarkdownManager = null
 let previewMarkdownManagerPromise = null
 let prepareMarkdownDocumentForSerialization = null
 
-const loadPreviewMarkdownManager = () => {
+export const loadPreviewMarkdownManager = () => {
   if (previewMarkdownManagerPromise === null) {
     previewMarkdownManagerPromise = Promise.all([
       import('@tiptap/markdown'),
@@ -149,4 +149,11 @@ export const parseMarkdown = (
   md.use(parseMention(workspaceUsers || [], loggedUserId))
 
   return md.render(prepareMarkdownForPreview(value || ''))
+}
+
+// Pre-warm the manager in the browser so the window in which previews render
+// without the empty-paragraph normalization is as small as possible, without
+// putting the editor stack back on the render-blocking boot path.
+if (import.meta.client) {
+  loadPreviewMarkdownManager()
 }

@@ -1,6 +1,5 @@
+import { defineAsyncComponent } from 'vue'
 import { WorkflowActionType } from '@baserow/modules/core/workflowActionTypes'
-import DatabaseWorkflowActionWithService from '@baserow/modules/database/components/field/DatabaseWorkflowActionWithService'
-import OpenUrlWorkflowActionForm from '@baserow/modules/database/components/field/OpenUrlWorkflowActionForm'
 import {
   LocalBaserowCreateRowWorkflowServiceType,
   LocalBaserowUpdateRowWorkflowServiceType,
@@ -12,6 +11,14 @@ import {
   encodeUrlWhitespace,
   urlWithAllowedProtocol,
 } from '@baserow/modules/database/utils/buttonField'
+const DatabaseWorkflowActionWithService = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/DatabaseWorkflowActionWithService')
+)
+const OpenUrlWorkflowActionForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/database/components/field/OpenUrlWorkflowActionForm')
+)
 
 /**
  * Base for a database workflow action backed by a service. No `execute`: a

@@ -102,8 +102,16 @@ export default {
       this.dirty = false
       this.editing = true
       this.$nextTick(() => {
-        this.$refs.editor.focus()
+        this.focusEditor()
       })
+    },
+    // The editor is loaded lazily; retry until its chunk has arrived.
+    focusEditor(attemptsLeft = 40) {
+      if (this.$refs.editor) {
+        this.$refs.editor.focus()
+      } else if (attemptsLeft > 0) {
+        setTimeout(() => this.focusEditor(attemptsLeft - 1), 25)
+      }
     },
     stopEditing() {
       // Read the markdown before unmounting the editor. Only save when the

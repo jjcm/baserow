@@ -6,7 +6,10 @@ import {
   serializeMarkdownClipboard,
 } from '@baserow/modules/core/editor/richTextExtensions'
 import { createMention } from '@baserow/modules/core/editor/mention'
-import { parseMarkdown } from '@baserow/modules/core/editor/markdown'
+import {
+  loadPreviewMarkdownManager,
+  parseMarkdown,
+} from '@baserow/modules/core/editor/markdown'
 
 const paragraph = (text) => ({
   type: 'paragraph',
@@ -350,6 +353,11 @@ describe('official TipTap Markdown integration', () => {
 })
 
 describe('rich-text Markdown previews', () => {
+  // The document-model normalization is loaded lazily so the editor stack
+  // stays off the render-blocking boot bundle; previews rendered before it
+  // resolves show the raw value.
+  beforeAll(() => loadPreviewMarkdownManager())
+
   test('renders empty lines using the official Markdown document model', () => {
     const html = parseMarkdown('A\n\n\n\nB')
     const document = new DOMParser().parseFromString(html, 'text/html')
