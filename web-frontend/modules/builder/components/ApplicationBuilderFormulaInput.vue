@@ -14,11 +14,15 @@
 </template>
 
 <script setup>
-import FormulaInputField from '@baserow/modules/core/components/formula/FormulaInputField'
+import { defineAsyncComponent } from 'vue'
 import { DataSourceDataProviderType } from '@baserow/modules/builder/dataProviderTypes'
 import { buildFormulaFunctionNodes } from '@baserow/modules/core/formula'
 import { getDataNodesFromDataProvider } from '@baserow/modules/core/utils/dataProviders'
 import { useApplicationContext } from '@baserow/modules/builder/mixins/useApplicationContext'
+// Loaded lazily so the TipTap-based formula editor stays out of the entry bundle.
+const FormulaInputField = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/formula/FormulaInputField')
+)
 
 const props = defineProps({
   value: {

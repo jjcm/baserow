@@ -1,7 +1,5 @@
 import { WidgetType } from '@baserow/modules/dashboard/widgetTypes'
-import ChartWidget from '@baserow_premium/dashboard/components/widget/ChartWidget'
-import PieChartWidget from '@baserow_premium/dashboard/components/widget/PieChartWidget'
-import ChartWidgetSettings from '@baserow_premium/dashboard/components/widget/ChartWidgetSettings'
+import { defineAsyncComponent } from 'vue'
 import ChartBarWidgetSvg from '@baserow_premium/assets/images/dashboard/widgets/chart_widget_bar.svg?url'
 import ChartLineWidgetSvg from '@baserow_premium/assets/images/dashboard/widgets/chart_widget_line.svg?url'
 import ChartPieWidgetSvg from '@baserow_premium/assets/images/dashboard/widgets/chart_widget_pie.svg?url'
@@ -9,6 +7,18 @@ import ChartDonutWidgetSvg from '@baserow_premium/assets/images/dashboard/widget
 import PremiumFeatures from '@baserow_premium/features'
 import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { ChartPaidFeature } from '@baserow_premium/paidFeatures'
+
+// Loaded lazily so the charting library stays out of the entry bundle.
+const ChartWidget = defineAsyncComponent(
+  () => import('@baserow_premium/dashboard/components/widget/ChartWidget')
+)
+const PieChartWidget = defineAsyncComponent(
+  () => import('@baserow_premium/dashboard/components/widget/PieChartWidget')
+)
+const ChartWidgetSettings = defineAsyncComponent(
+  () =>
+    import('@baserow_premium/dashboard/components/widget/ChartWidgetSettings')
+)
 
 export class ChartWidgetType extends WidgetType {
   static getType() {

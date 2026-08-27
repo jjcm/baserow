@@ -1,16 +1,12 @@
+import { defineAsyncComponent } from 'vue'
+// Element settings forms are loaded lazily so they stay out of the entry bundle.
 import { Registerable } from '@baserow/modules/core/registry'
 import TextElement from '@baserow/modules/builder/components/elements/components/TextElement'
 import HeadingElement from '@baserow/modules/builder/components/elements/components/HeadingElement'
 import LinkElement from '@baserow/modules/builder/components/elements/components/LinkElement'
-import TextElementForm from '@baserow/modules/builder/components/elements/components/forms/general/TextElementForm'
-import HeadingElementForm from '@baserow/modules/builder/components/elements/components/forms/general/HeadingElementForm'
-import LinkElementForm from '@baserow/modules/builder/components/elements/components/forms/general/LinkElementForm'
-import ImageElementForm from '@baserow/modules/builder/components/elements/components/forms/general/ImageElementForm'
 import ImageElement from '@baserow/modules/builder/components/elements/components/ImageElement'
 import InputTextElement from '@baserow/modules/builder/components/elements/components/InputTextElement'
-import InputTextElementForm from '@baserow/modules/builder/components/elements/components/forms/general/InputTextElementForm'
 import TableElement from '@baserow/modules/builder/components/elements/components/TableElement'
-import TableElementForm from '@baserow/modules/builder/components/elements/components/forms/general/TableElementForm'
 import {
   ensureArray,
   ensureBoolean,
@@ -31,10 +27,7 @@ import {
   PAGE_ELEMENT_BEHAVIOURS,
 } from '@baserow/modules/builder/enums'
 import ColumnElement from '@baserow/modules/builder/components/elements/components/ColumnElement'
-import ColumnElementForm from '@baserow/modules/builder/components/elements/components/forms/general/ColumnElementForm'
-import DefaultStyleForm from '@baserow/modules/builder/components/elements/components/forms/style/DefaultStyleForm'
 import ButtonElement from '@baserow/modules/builder/components/elements/components/ButtonElement'
-import ButtonElementForm from '@baserow/modules/builder/components/elements/components/forms/general/ButtonElementForm'
 import { ClickEvent, SubmitEvent } from '@baserow/modules/builder/eventTypes'
 import RuntimeFormulaContext from '@baserow/modules/core/runtimeFormulaContext'
 import { resolveFormula } from '@baserow/modules/core/formula'
@@ -49,15 +42,10 @@ import CheckboxElementForm from '@baserow/modules/builder/components/elements/co
 import IFrameElement from '@baserow/modules/builder/components/elements/components/IFrameElement.vue'
 import IFrameElementForm from '@baserow/modules/builder/components/elements/components/forms/general/IFrameElementForm.vue'
 import RepeatElement from '@baserow/modules/builder/components/elements/components/RepeatElement'
-import RepeatElementForm from '@baserow/modules/builder/components/elements/components/forms/general/RepeatElementForm'
 import RecordSelectorElement from '@baserow/modules/builder/components/elements/components/RecordSelectorElement.vue'
-import RecordSelectorElementForm from '@baserow/modules/builder/components/elements/components/forms/general/RecordSelectorElementForm'
-import MultiPageContainerElementForm from '@baserow/modules/builder/components/elements/components/forms/general/MultiPageContainerElementForm'
 import MultiPageContainerElement from '@baserow/modules/builder/components/elements/components/MultiPageContainerElement'
 import DateTimePickerElement from '@baserow/modules/builder/components/elements/components/DateTimePickerElement'
-import DateTimePickerElementForm from '@baserow/modules/builder/components/elements/components/forms/general/DateTimePickerElementForm'
 import MenuElement from '@baserow/modules/builder/components/elements/components/MenuElement'
-import MenuElementForm from '@baserow/modules/builder/components/elements/components/forms/general/MenuElementForm'
 import { pathParametersInError } from '@baserow/modules/builder/utils/params'
 import {
   ContainerElementTypeMixin,
@@ -73,8 +61,6 @@ import {
   ROLE_TYPE_ALLOW_EXCEPT,
   ROLE_TYPE_DISALLOW_EXCEPT,
 } from '@baserow/modules/builder/constants'
-
-import RatingElementForm from '@baserow/modules/builder/components/elements/components/forms/general/RatingElementForm'
 import RatingElement from '@baserow/modules/builder/components/elements/components/RatingElement.vue'
 import RatingInputElement from '@baserow/modules/builder/components/elements/components/RatingInputElement.vue'
 import RatingInputElementForm from '@baserow/modules/builder/components/elements/components/forms/general/RatingInputElementForm.vue'
@@ -105,6 +91,67 @@ import moment from '@baserow/modules/core/moment'
 
 import _ from 'lodash'
 import { getValueAtPath } from '../core/utils/object'
+const TextElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/TextElementForm')
+)
+const HeadingElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/HeadingElementForm')
+)
+const LinkElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/LinkElementForm')
+)
+const ImageElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/ImageElementForm')
+)
+const InputTextElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/InputTextElementForm')
+)
+const TableElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/TableElementForm')
+)
+const ColumnElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/ColumnElementForm')
+)
+const DefaultStyleForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/style/DefaultStyleForm')
+)
+const ButtonElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/ButtonElementForm')
+)
+const RepeatElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/RepeatElementForm')
+)
+const RecordSelectorElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/RecordSelectorElementForm')
+)
+const MultiPageContainerElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/MultiPageContainerElementForm')
+)
+const DateTimePickerElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/DateTimePickerElementForm')
+)
+const MenuElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/MenuElementForm')
+)
+
+const RatingElementForm = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/builder/components/elements/components/forms/general/RatingElementForm')
+)
 
 export class ElementType extends Registerable {
   get name() {

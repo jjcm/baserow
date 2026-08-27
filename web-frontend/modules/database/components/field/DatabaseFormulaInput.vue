@@ -11,9 +11,13 @@
 </template>
 
 <script>
-import FormulaInputField from '@baserow/modules/core/components/formula/FormulaInputField'
+import { defineAsyncComponent } from 'vue'
 import { buildFormulaFunctionNodes } from '@baserow/modules/core/formula'
 import { getDataNodesFromDataProvider } from '@baserow/modules/core/utils/dataProviders'
+// Loaded lazily so the TipTap-based formula editor stays out of the entry bundle.
+const FormulaInputField = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/formula/FormulaInputField')
+)
 
 /**
  * The database counterpart to `ApplicationBuilderFormulaInput`, provided as

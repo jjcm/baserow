@@ -96,9 +96,13 @@ import {
 import { notifyIf } from '@baserow/modules/core/utils/error'
 import RowComment from '@baserow_premium/components/row_comments/RowComment'
 import InfiniteScroll from '@baserow/modules/core/components/helpers/InfiniteScroll'
-import RichTextEditor from '@baserow/modules/core/components/editor/RichTextEditor.vue'
+import { defineAsyncComponent } from 'vue'
 import PremiumFeatures from '@baserow_premium/features'
 import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
+// Loaded lazily so the TipTap editor stack stays out of the entry bundle.
+const RichTextEditor = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/editor/RichTextEditor.vue')
+)
 
 export default {
   name: 'RowCommentsSidebar',

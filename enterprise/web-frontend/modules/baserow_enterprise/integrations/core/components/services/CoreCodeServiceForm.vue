@@ -84,10 +84,14 @@
 <script>
 import form from '@baserow/modules/core/mixins/form'
 import InjectedFormulaInput from '@baserow/modules/core/components/formula/InjectedFormulaInput'
-import CodeEditor from '@baserow/modules/core/components/CodeEditor.vue'
+import { defineAsyncComponent } from 'vue'
 import { useVuelidate } from '@vuelidate/core'
 import { helpers, maxLength, required } from '@vuelidate/validators'
 import { uuid } from '@baserow/modules/core/utils/string'
+// Loaded lazily so the TipTap-based code editor stays out of the entry bundle.
+const CodeEditor = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/CodeEditor.vue')
+)
 
 const CORE_CODE_SERVICE_CODE_MAX_LENGTH = 4096
 

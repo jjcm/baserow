@@ -1,5 +1,10 @@
+import { defineAsyncComponent } from 'vue'
+// Loaded lazily so optional surfaces stay out of the entry bundle.
 import { ConfigureDataSyncType } from '@baserow/modules/database/configureDataSyncTypes'
-import ConfigureDataSyncPeriodicInterval from '@baserow_enterprise/components/dataSync/ConfigureDataSyncPeriodicInterval'
+const ConfigureDataSyncPeriodicInterval = defineAsyncComponent(
+  () =>
+    import('@baserow_enterprise/components/dataSync/ConfigureDataSyncPeriodicInterval')
+)
 
 export class PeriodicIntervalFieldsConfigureDataSyncType extends ConfigureDataSyncType {
   static getType() {

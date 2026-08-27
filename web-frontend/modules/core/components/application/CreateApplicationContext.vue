@@ -98,9 +98,14 @@
 <script>
 import CreateApplicationModal from '@baserow/modules/core/components/application/CreateApplicationModal'
 import TemplateModal from '@baserow/modules/core/components/template/TemplateModal'
-import ImportWorkspaceModal from '@baserow/modules/core/components/import/ImportWorkspaceModal.vue'
+import { defineAsyncComponent } from 'vue'
 import context from '@baserow/modules/core/mixins/context'
 import DevelopmentBadge from '@baserow/modules/core/components/DevelopmentBadge'
+// Loaded lazily so the zip-reading import flow stays out of the entry bundle.
+const ImportWorkspaceModal = defineAsyncComponent(
+  () =>
+    import('@baserow/modules/core/components/import/ImportWorkspaceModal.vue')
+)
 
 export default {
   name: 'CreateApplicationContext',

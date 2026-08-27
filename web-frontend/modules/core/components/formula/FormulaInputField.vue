@@ -84,6 +84,7 @@ import { mergeAttributes } from '@tiptap/core'
 import FormulaInputErrorContext from '~/modules/core/components/formula/FormulaInputErrorContext'
 import FormulaInputExplorerContext from '@baserow/modules/core/components/formula/FormulaInputExplorerContext'
 import { isFormulaValid } from '@baserow/modules/core/formula'
+import { getRuntimeFormulaComponentNode } from '@baserow/modules/core/components/formula/runtimeFormulaComponentNodes'
 import NodeHelpTooltip from '@baserow/modules/core/components/nodeExplorer/NodeHelpTooltip'
 import { BASEROW_FORMULA_MODES } from '@baserow/modules/core/formula/constants'
 
@@ -260,7 +261,7 @@ export default {
     },
     formulaComponents() {
       return Object.values(this.$registry.getAll('runtimeFormulaFunction'))
-        .map((type) => type.formulaComponent)
+        .map((type) => getRuntimeFormulaComponentNode(type))
         .filter((component) => component !== null)
     },
     wrapperNode() {

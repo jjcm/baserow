@@ -71,7 +71,7 @@
 import form from '@baserow/modules/core/mixins/form'
 import { useVuelidate } from '@vuelidate/core'
 import { uuid } from '@baserow/modules/core/utils/string'
-import CodeEditor from '@baserow/modules/core/components/CodeEditor.vue'
+import { defineAsyncComponent } from 'vue'
 
 import CustomCodeSettingScriptForm from '@baserow_enterprise/components/builder/CustomCodeSettingScriptForm.vue'
 import {
@@ -79,6 +79,10 @@ import {
   EXTERNAL_SCRIPT_LOAD_TYPES,
   EXTERNAL_SCRIPT_CROSSORIGIN_TYPES,
 } from '@baserow_enterprise/builder/enums'
+// Loaded lazily so the TipTap-based code editor stays out of the entry bundle.
+const CodeEditor = defineAsyncComponent(
+  () => import('@baserow/modules/core/components/CodeEditor.vue')
+)
 
 export default {
   name: 'CustomCodeSettingForm',
