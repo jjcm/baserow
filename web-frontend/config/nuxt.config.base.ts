@@ -85,6 +85,10 @@ export default defineNuxtConfig({
     externals: {
       external: ['vuejs3-datepicker'],
     },
+    // Pre-generate gzip and brotli siblings for the static client assets at
+    // build time so the node server can serve compressed responses without
+    // spending CPU compressing on every request.
+    compressPublicAssets: { gzip: true, brotli: true },
   },
   vite: {
     resolve: {
