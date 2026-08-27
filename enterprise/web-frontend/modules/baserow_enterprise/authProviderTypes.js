@@ -1,12 +1,5 @@
+import { defineAsyncComponent } from 'vue'
 import { AuthProviderType } from '@baserow/modules/core/authProviderTypes'
-
-import SamlLoginAction from '@baserow_enterprise/components/admin/login/SamlLoginAction'
-import AuthProviderItem from '@baserow_enterprise/components/admin/AuthProviderItem'
-import SamlSettingsForm from '@baserow_enterprise/components/admin/forms/SamlSettingsForm'
-import OAuth2SettingsForm from '@baserow_enterprise/components/admin/forms/OAuth2SettingsForm.vue'
-import GitLabSettingsForm from '@baserow_enterprise/components/admin/forms/GitLabSettingsForm.vue'
-import OpenIdConnectSettingsForm from '@baserow_enterprise/components/admin/forms/OpenIdConnectSettingsForm.vue'
-import LoginButton from '@baserow_enterprise/components/admin/login/LoginButton.vue'
 
 import PasswordAuthIcon from '@baserow/modules/core/assets/images/providers/Key.svg?url'
 import SAMLIcon from '@baserow_enterprise/assets/images/providers/LockKey.svg?url'
@@ -16,6 +9,14 @@ import GitHubIcon from '@baserow_enterprise/assets/images/providers/GitHub.svg?u
 import GitLabIcon from '@baserow_enterprise/assets/images/providers/GitLab.svg?url'
 import OpenIdIcon from '@baserow_enterprise/assets/images/providers/OpenID.svg?url'
 import VerifiedProviderIcon from '@baserow_enterprise/assets/images/providers/VerifiedProviderIcon.svg?url'
+
+const SamlLoginAction = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/login/SamlLoginAction'))
+const AuthProviderItem = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/AuthProviderItem'))
+const SamlSettingsForm = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/forms/SamlSettingsForm'))
+const OAuth2SettingsForm = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/forms/OAuth2SettingsForm.vue'))
+const GitLabSettingsForm = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/forms/GitLabSettingsForm.vue'))
+const OpenIdConnectSettingsForm = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/forms/OpenIdConnectSettingsForm.vue'))
+const LoginButton = defineAsyncComponent(() => import('@baserow_enterprise/components/admin/login/LoginButton.vue'))
 
 export class PasswordAuthProviderType extends AuthProviderType {
   static getType() {

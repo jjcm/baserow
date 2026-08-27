@@ -5,8 +5,8 @@ import ChartLineWidgetSvg from '@baserow_premium/assets/images/dashboard/widgets
 import ChartPieWidgetSvg from '@baserow_premium/assets/images/dashboard/widgets/chart_widget_pie.svg?url'
 import ChartDonutWidgetSvg from '@baserow_premium/assets/images/dashboard/widgets/chart_widget_donut.svg?url'
 import PremiumFeatures from '@baserow_premium/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { ChartPaidFeature } from '@baserow_premium/paidFeatures'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 // Loaded lazily so the charting library stays out of the entry bundle.
 const ChartWidget = defineAsyncComponent(

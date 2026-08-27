@@ -1,5 +1,6 @@
+import { defineAsyncComponent } from 'vue'
 import { IntegrationType } from '@baserow/modules/core/integrationTypes'
-import SMTPForm from '@baserow/modules/integrations/core/components/integrations/SMTPForm'
+const SMTPForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/integrations/SMTPForm'))
 
 export class SMTPIntegrationType extends IntegrationType {
   static getType() {

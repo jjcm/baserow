@@ -5,9 +5,9 @@ import {
   PostgreSQLDataSyncType as BasePostgreSQLDataSyncType,
 } from '@baserow/modules/database/dataSyncTypes'
 import EnterpriseFeatures from '@baserow_enterprise/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { DataSyncPaidFeature } from '@baserow_enterprise/paidFeatures'
 import { RealtimePushTwoWaySyncStrategyType } from '@baserow_enterprise/twoWaySyncStrategyTypes'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 const LocalBaserowTableDataSync = defineAsyncComponent(
   () =>

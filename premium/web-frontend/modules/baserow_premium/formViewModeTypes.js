@@ -1,9 +1,10 @@
+import { defineAsyncComponent } from 'vue'
 import { FormViewModeType } from '@baserow/modules/database/formViewModeTypes'
-import FormViewModeSurvey from '@baserow_premium/components/views/form/FormViewModeSurvey'
-import FormViewModePreviewSurvey from '@baserow_premium/components/views/form/FormViewModePreviewSurvey'
 import PremiumFeatures from '@baserow_premium/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { FormSurveyModePaidFeature } from '@baserow_premium/paidFeatures'
+const FormViewModeSurvey = defineAsyncComponent(() => import('@baserow_premium/components/views/form/FormViewModeSurvey'))
+const FormViewModePreviewSurvey = defineAsyncComponent(() => import('@baserow_premium/components/views/form/FormViewModePreviewSurvey'))
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 export class FormViewSurveyModeType extends FormViewModeType {
   static getType() {

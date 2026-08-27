@@ -1,5 +1,6 @@
+import { defineAsyncComponent } from 'vue'
 import { DatabaseOnboardingStepType } from '@baserow/modules/database/databaseOnboardingStepTypes'
-import AIDatabaseOnboardingForm from '@baserow_enterprise/components/onboarding/AIDatabaseOnboardingForm'
+const AIDatabaseOnboardingForm = defineAsyncComponent(() => import('@baserow_enterprise/components/onboarding/AIDatabaseOnboardingForm'))
 
 /**
  * AI-assisted database onboarding step type. Only visible when an LLM model is

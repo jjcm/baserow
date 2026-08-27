@@ -1,17 +1,13 @@
+import { defineAsyncComponent } from 'vue'
 import {
   ElementType,
   FormElementType,
 } from '@baserow/modules/builder/elementTypes'
-import AuthFormElement from '@baserow_enterprise/builder/components/elements/AuthFormElement'
-import AuthFormElementForm from '@baserow_enterprise/builder/components/elements/AuthFormElementForm'
-import FileInputElement from '@baserow_enterprise/builder/components/elements/FileInputElement'
-import FileInputElementForm from '@baserow_enterprise/builder/components/elements/FileInputElementForm'
 import { uuid } from '@baserow/modules/core/utils/string'
 import {
   ensureArray,
   ensureString,
 } from '@baserow/modules/core/utils/validator'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import { BuilderFileInputElementPaidFeature } from '@baserow_enterprise/paidFeatures'
 
 import { AfterLoginEvent } from '@baserow/modules/builder/eventTypes'
@@ -20,6 +16,11 @@ import elementImageAuthForm from '@baserow_enterprise/assets/images/builder/elem
 import elementImageFileInput from '@baserow_enterprise/assets/images/builder/element-file_input.svg?url'
 
 import EnterpriseFeaturesObject from '@baserow_enterprise/features'
+const AuthFormElement = defineAsyncComponent(() => import('@baserow_enterprise/builder/components/elements/AuthFormElement'))
+const AuthFormElementForm = defineAsyncComponent(() => import('@baserow_enterprise/builder/components/elements/AuthFormElementForm'))
+const FileInputElement = defineAsyncComponent(() => import('@baserow_enterprise/builder/components/elements/FileInputElement'))
+const FileInputElementForm = defineAsyncComponent(() => import('@baserow_enterprise/builder/components/elements/FileInputElementForm'))
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 
 export class AuthFormElementType extends ElementType {
   static getType() {

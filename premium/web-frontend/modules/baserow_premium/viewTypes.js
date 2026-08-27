@@ -6,7 +6,6 @@ import {
 } from '@baserow/modules/database/viewTypes'
 import { SingleSelectFieldType } from '@baserow/modules/database/fieldTypes'
 import PremiumFeatures from '@baserow_premium/features'
-import PaidFeaturesModal from '@baserow_premium/components/PaidFeaturesModal'
 import {
   isAdhocFiltering,
   isAdhocSorting,
@@ -22,6 +21,7 @@ import {
   TimelineViewPaidFeature,
 } from '@baserow_premium/paidFeatures'
 import { waitFor } from '@baserow/modules/core/utils/queue'
+const PaidFeaturesModal = defineAsyncComponent(() => import('@baserow_premium/components/PaidFeaturesModal'))
 const KanbanView = defineAsyncComponent(
   () => import('@baserow_premium/components/views/kanban/KanbanView')
 )

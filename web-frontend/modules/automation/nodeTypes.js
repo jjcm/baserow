@@ -1,3 +1,4 @@
+import { defineAsyncComponent } from 'vue'
 import { Registerable } from '@baserow/modules/core/registry'
 import {
   ActionNodeTypeMixin,
@@ -19,7 +20,6 @@ import {
   LocalBaserowListRowsServiceType,
   LocalBaserowAggregateRowsServiceType,
 } from '@baserow/modules/integrations/localBaserow/serviceTypes'
-import LocalBaserowNodeServiceForm from '@baserow/modules/automation/components/workflow/LocalBaserowNodeServiceForm'
 import {
   CoreCSVFileReaderServiceType,
   CoreHTTPRequestServiceType,
@@ -38,6 +38,7 @@ import {
 } from '@baserow/modules/automation/utils/gotoNode'
 import { uuid } from '@baserow/modules/core/utils/string'
 import { SlackWriteMessageServiceType } from '@baserow/modules/integrations/slack/serviceTypes'
+const LocalBaserowNodeServiceForm = defineAsyncComponent(() => import('@baserow/modules/automation/components/workflow/LocalBaserowNodeServiceForm'))
 
 export class NodeType extends Registerable {
   /**

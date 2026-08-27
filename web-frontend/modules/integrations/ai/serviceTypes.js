@@ -1,9 +1,10 @@
+import { defineAsyncComponent } from 'vue'
 import {
   ServiceType,
   WorkflowActionServiceTypeMixin,
 } from '@baserow/modules/core/serviceTypes'
 import { AIIntegrationType } from '@baserow/modules/integrations/ai/integrationTypes'
-import AIAgentServiceForm from '@baserow/modules/integrations/ai/components/services/AIAgentServiceForm'
+const AIAgentServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/ai/components/services/AIAgentServiceForm'))
 
 export class AIAgentServiceType extends WorkflowActionServiceTypeMixin(
   ServiceType

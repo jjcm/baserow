@@ -1,4 +1,4 @@
-import CoreHTTPTriggerServiceForm from '@baserow/modules/integrations/core/components/services/CoreHTTPTriggerServiceForm'
+import { defineAsyncComponent } from 'vue'
 import {
   DataSourceServiceTypeMixin,
   getFilesGroup,
@@ -8,15 +8,16 @@ import {
   TriggerServiceTypeMixin,
   WorkflowActionServiceTypeMixin,
 } from '@baserow/modules/core/serviceTypes'
-import CoreHTTPRequestServiceForm from '@baserow/modules/integrations/core/components/services/CoreHTTPRequestServiceForm'
-import CoreSMTPEmailServiceForm from '@baserow/modules/integrations/core/components/services/CoreSMTPEmailServiceForm'
-import CoreRouterServiceForm from '@baserow/modules/integrations/core/components/services/CoreRouterServiceForm'
-import CoreGotoServiceForm from '@baserow/modules/integrations/core/components/services/CoreGotoServiceForm'
-import CoreIteratorServiceForm from '@baserow/modules/integrations/core/components/services/CoreIteratorServiceForm'
-import CoreCSVFileReaderServiceForm from '@baserow/modules/integrations/core/components/services/CoreCSVFileReaderServiceForm'
-import CorePeriodicServiceForm from '@baserow/modules/integrations/core/components/services/CorePeriodicServiceForm.vue'
-import CoreStartWorkflowServiceForm from '@baserow/modules/integrations/core/components/services/CoreStartWorkflowServiceForm.vue'
 import { SMTPIntegrationType } from '@baserow/modules/integrations/core/integrationTypes'
+const CoreHTTPTriggerServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreHTTPTriggerServiceForm'))
+const CoreHTTPRequestServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreHTTPRequestServiceForm'))
+const CoreSMTPEmailServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreSMTPEmailServiceForm'))
+const CoreRouterServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreRouterServiceForm'))
+const CoreGotoServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreGotoServiceForm'))
+const CoreIteratorServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreIteratorServiceForm'))
+const CoreCSVFileReaderServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreCSVFileReaderServiceForm'))
+const CorePeriodicServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CorePeriodicServiceForm.vue'))
+const CoreStartWorkflowServiceForm = defineAsyncComponent(() => import('@baserow/modules/integrations/core/components/services/CoreStartWorkflowServiceForm.vue'))
 
 export class CoreHTTPRequestServiceType extends WorkflowActionServiceTypeMixin(
   ServiceType
